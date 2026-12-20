@@ -1,7 +1,7 @@
 {
-  "total_code": 329516,
-  "total_comment": 55773,
-  "total_blank": 45136,
+  "total_code": 330762,
+  "total_comment": 55928,
+  "total_blank": 45292,
   "per_repo": {
     "DocKavach": {
       "code": 9835,
@@ -19,9 +19,9 @@
       "blank": 502
     },
     "lorenz-blake3-cipher": {
-      "code": 1865,
-      "comment": 192,
-      "blank": 310
+      "code": 3111,
+      "comment": 347,
+      "blank": 466
     },
     "Panaroma-Workspace-Switcher": {
       "code": 1299,
@@ -60,26 +60,27 @@
     }
   },
   "per_language": {
-    "Python": 260801,
-    "JSON": 26760,
+    "Python": 261027,
+    "JSON": 26782,
     "TypeScript": 19916,
     "JavaScript": 8502,
     "CSS": 3714,
     "JSX": 3111,
-    "Markdown": 2466,
-    "Text": 1300,
-    "Rust": 740,
+    "Markdown": 2541,
+    "Rust": 1563,
+    "Text": 1303,
     "QML": 585,
     "HTML": 377,
-    "Bourne Shell": 331,
+    "Bourne Shell": 361,
     "YAML": 261,
     "reStructuredText": 151,
     "SVG": 136,
     "PowerShell": 123,
     "GLSL": 80,
     "Lua": 56,
+    "CUDA": 53,
+    "TOML": 50,
     "DOS Batch": 40,
-    "TOML": 36,
     "Dockerfile": 22,
     "Bourne Again Shell": 8
   }
