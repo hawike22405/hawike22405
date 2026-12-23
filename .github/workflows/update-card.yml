@@ -36,6 +36,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Count lines of code across all repos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python count_loc.py
 
       - name: Generate card
