@@ -21,19 +21,24 @@ EXCLUDE_FORKS = True  # Set False to include forked repos
 
 def get_repos(username):
     """Fetch every public repo for *username* (handles pagination)."""
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
     repos, page = [], 1
     while True:
         resp = requests.get(
             f"https://api.github.com/users/{username}/repos",
             params={"per_page": 100, "page": page},
-            headers={"Accept": "application/vnd.github+json"},
+            headers=headers,
             timeout=30,
         )
         resp.raise_for_status()
         data = resp.json()
         if not data:
             break
-        repos.extend(data)
+        repos.extend(r for r in data if r.get("private") is False)
         page += 1
     return repos
 
