@@ -6,7 +6,7 @@ on:
     - cron: "0 */6 * * *"
   workflow_dispatch: {}
   push:
-    branches: [main]
+    branches: [test/profile-card-api-rate-limit]
     paths:
       - "generate_card.py"
       - "count_loc.py"
