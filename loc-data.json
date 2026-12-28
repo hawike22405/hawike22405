@@ -1,7 +1,7 @@
 {
-  "total_code": 330763,
-  "total_comment": 55928,
-  "total_blank": 45292,
+  "total_code": 339638,
+  "total_comment": 56046,
+  "total_blank": 45788,
   "per_repo": {
     "DocKavach": {
       "code": 9835,
@@ -19,9 +19,9 @@
       "blank": 502
     },
     "lorenz-blake3-cipher": {
-      "code": 3111,
-      "comment": 347,
-      "blank": 466
+      "code": 11986,
+      "comment": 465,
+      "blank": 962
     },
     "Panaroma-Workspace-Switcher": {
       "code": 1299,
@@ -60,19 +60,20 @@
     }
   },
   "per_language": {
-    "Python": 261027,
-    "JSON": 26783,
+    "Python": 263632,
+    "JSON": 31620,
     "TypeScript": 19916,
     "JavaScript": 8502,
     "CSS": 3714,
     "JSX": 3111,
-    "Markdown": 2541,
-    "Rust": 1563,
-    "Text": 1303,
+    "Markdown": 3003,
+    "Rust": 1567,
+    "Text": 1396,
+    "CSV": 870,
     "QML": 585,
     "HTML": 377,
-    "Bourne Shell": 361,
-    "YAML": 261,
+    "Bourne Shell": 360,
+    "YAML": 266,
     "reStructuredText": 151,
     "SVG": 136,
     "PowerShell": 123,
