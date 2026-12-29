@@ -1,0 +1,164 @@
+import json
+import shutil
+import subprocess
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from PIL import Image
+
+from scripts import build, github, telemetry
+from scripts.design import IDENTITY, PROJECTS, ROOT, THEMES
+
+
+class Sources(unittest.TestCase):
+    def setUp(self):
+        self.today = date(2026, 12, 29)
+        self.days = [
+            {"date": str(self.today - timedelta(days=i)), "contributionCount": 1}
+            for i in range(7 * github.WEEKS, 0, -1)
+        ]
+        self.repos = [
+            {
+                "nameWithOwner": slug,
+                "stargazerCount": 2,
+                "isFork": False,
+                "isArchived": False,
+            }
+            for slug in PROJECTS
+        ]
+        self.repos.extend(
+            [
+                dict(self.repos[0], nameWithOwner="other/fork", isFork=True),
+                dict(self.repos[0], nameWithOwner="other/archive", isArchived=True),
+            ]
+        )
+        self.collection = {
+            "restrictedContributionsCount": 0,
+            "contributionCalendar": {
+                "totalContributions": len(self.days),
+                "weeks": [{"contributionDays": self.days}],
+            },
+        }
+        self.response = {
+            "user": {
+                "databaseId": IDENTITY["github_id"],
+                "repositories": {"totalCount": len(self.repos), "nodes": self.repos},
+                "contributionsCollection": self.collection,
+            }
+        }
+        for i, pr in enumerate(github.PRS):
+            self.response[f"p{i}"] = {
+                "isPrivate": False,
+                "pullRequest": {
+                    "author": {"login": IDENTITY["login"]},
+                    "state": "OPEN",
+                    "isDraft": i == 0,
+                    "url": github.upstream_url(pr),
+                },
+            }
+
+    def snapshot(self):
+        with patch("scripts.github.request", return_value=self.response):
+            return github.snapshot(self.today)
+
+    def test_public_scope_and_drafts(self):
+        actual = self.snapshot()
+        self.assertEqual(set(actual["repositories"]), set(PROJECTS))
+        self.assertEqual(actual["weekly"], [7] * github.WEEKS)
+        self.assertIn("DRAFT", actual["pull_requests"].values())
+
+    def test_missing_data_is_never_sampled(self):
+        self.days.pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete calendar"):
+            self.snapshot()
+
+    def test_restricted_or_wrong_author_fails_closed(self):
+        self.collection["restrictedContributionsCount"] = 1
+        with self.assertRaisesRegex(ValueError, "restricted"):
+            self.snapshot()
+        self.collection["restrictedContributionsCount"] = 0
+        self.response["p0"]["pullRequest"]["author"]["login"] = "someone-else"
+        with self.assertRaisesRegex(ValueError, "Unverified"):
+            self.snapshot()
+
+    @patch("scripts.github.time.sleep")
+    @patch("scripts.github.subprocess.run")
+    def test_quota_backoff(self, run, sleep):
+        run.side_effect = [
+            subprocess.TimeoutExpired("gh", 35),
+            subprocess.CalledProcessError(1, "gh"),
+            subprocess.CompletedProcess(
+                "gh", 0, stdout=json.dumps({"data": self.response})
+            ),
+        ]
+        self.assertEqual(github.request("start", "end"), self.response)
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(sleep.call_args.args, (12,))
+
+
+class Pipeline(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        shutil.copytree(ROOT / "data", self.root / "data")
+        shutil.copyfile(ROOT / "README.md", self.root / "README.md")
+        for name in ("hero", "artwork", "telemetry"):
+            shutil.copytree(ROOT / "assets" / name, self.root / "assets" / name)
+        self.activity, self.source = build.load(self.root)
+
+    def files(self):
+        return {
+            p.relative_to(self.root): p.read_bytes()
+            for p in self.root.rglob("*")
+            if p.is_file()
+        }
+
+    def test_idempotence(self):
+        build.build(root=self.root)
+        before = self.files()
+        build.build(root=self.root)
+        self.assertEqual(before, self.files())
+
+    def test_avatar_failure_retains_output(self):
+        before = self.files()
+        with (
+            patch("scripts.github.snapshot", return_value=self.activity),
+            patch("scripts.artwork.avatar", side_effect=TimeoutError),
+            self.assertRaises(TimeoutError),
+        ):
+            build.build(live=True, root=self.root)
+        self.assertEqual(before, self.files())
+
+    def test_late_failure_retains_output(self):
+        before = self.files()
+        with (
+            patch("scripts.build.validate", side_effect=ValueError),
+            self.assertRaises(ValueError),
+        ):
+            build.build(root=self.root)
+        self.assertEqual(before, self.files())
+
+    def test_wrong_totals_rejected(self):
+        self.source[PROJECTS[0]]["code"] += 1
+        with self.assertRaises(ValueError):
+            build.check_data(self.activity, self.source)
+
+    def test_stale_chart_rejected(self):
+        chart = self.root / "assets/telemetry/dark.png"
+        with Image.open(chart) as im:
+            im.putpixel((0, 0), (0, 0, 0))
+            im.save(chart)
+        with self.assertRaisesRegex(ValueError, "Chart differs"):
+            build.validate(self.root)
+
+    def test_empty_week_is_empty(self):
+        data = dict(self.activity, weekly=[0] * github.WEEKS, active_days=0)
+        image = telemetry.timeline(data, THEMES["dark"])
+        self.assertEqual(
+            len(image.crop((0, 150, image.width, image.height - 60)).getcolors()), 1
+        )
+        self.assertEqual(len(telemetry.table(data).splitlines()), github.WEEKS + 1)
