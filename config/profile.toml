@@ -9,11 +9,12 @@ email = "gamesrfun22405@gmail.com"
 linkedin = "https://www.linkedin.com/in/sayan-pal-446b9a238/"
 
 [artwork]
-grid = 144
-cover_grid = 108
+grid = 288
+cover_grid = 144
 pitch = 6
-quality = 95
+quality = 90
 cover_quality = 87
+diffusion = 0.58
 
 [dark]
 paper = "#09090B"

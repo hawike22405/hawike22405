@@ -21,7 +21,7 @@ def avatar():
         return ImageOps.exif_transpose(image).convert("RGB")
 
 
-def matrix(source, *, light=False, grid=None):
+def matrix(source, *, light=False, grid=None, spread=ART["diffusion"]):
     """Sample every subdot, allowing 2 by 4 cell spacing without sharing ink."""
     n, pitch = grid or ART["grid"], ART["pitch"]
     im = ImageOps.fit(source, (n, n), method=Image.Resampling.LANCZOS)
@@ -39,21 +39,37 @@ def matrix(source, *, light=False, grid=None):
         ink = 1 - (1 - rgb) ** 0.73 * 1.12
     else:
         ink = rgb**0.69 * 1.18
-    visible = (level**0.60 * 3.35 + edge * 0.8 > threshold) & (level > 0.037)
-    radius = visible * (1.56 + 1.20 * level**0.36) * (pitch / 6)
-    # Evaluate a circular aperture at every pixel center with one pixel of coverage
-    # at the edge. Subpixel shifts leave a hairline gutter between Braille cells.
+    visible = (level**0.60 * 3.35 + edge * 0.8 > threshold) & (level > 0.030)
+    # A fourth-power aperture gives the emitters softly squared shoulders.
+    radius = visible * (1.35 + 0.86 * level**0.36) * (pitch / 6)
     axis = np.arange(pitch) - (pitch - 1) / 2
-    distance = np.hypot(
-        axis[None, None, None, :] + 0.13 * (x % 2 * 2 - 1)[:, :, None, None],
-        axis[None, None, :, None] + 0.09 * (y % 4 - 1.5)[:, :, None, None],
-    )
+    dx = axis[None, None, None, :] + 0.11 * (x % 2 * 2 - 1)[:, :, None, None]
+    dy = axis[None, None, :, None] + 0.07 * (y % 4 - 1.5)[:, :, None, None]
+    distance = (dx**4 + dy**4) ** 0.25
     coverage = np.clip(radius[:, :, None, None] - distance + 0.5, 0, 1)
-    paper = ImageColor.getrgb(THEMES["light" if light else "dark"]["paper"])
-    delta = 255 * np.clip(ink, 0, 1) - paper
-    cells = paper + delta[:, :, None, None, :] * coverage[..., None]
-    plane = cells.transpose(0, 2, 1, 3, 4).reshape(n * pitch, n * pitch, 3)
-    return Image.fromarray(plane.astype("uint8"))
+    paper = np.asarray(ImageColor.getrgb(THEMES["light" if light else "dark"]["paper"]))
+    # Only active subdots contribute to the diffusion field. An unlit region
+    # stays blank even if its source samples have nonzero channel values.
+    amount = (1 - ink if light else ink).clip(0, 1)
+    emission = amount * visible[..., None] * (0.45 + 0.55 * level[..., None])
+    mask = Image.fromarray((emission * 255).astype("uint8"))
+    blur = Image.blend(
+        mask.filter(ImageFilter.GaussianBlur(0.85)),
+        mask.filter(ImageFilter.GaussianBlur(2.25)),
+        0.26,
+    )
+    haze = (
+        np.asarray(
+            blur.resize((n * pitch, n * pitch), Image.Resampling.BICUBIC),
+            dtype=np.float32,
+        )
+        / 255
+    )
+    cores = amount[:, :, None, None, :] * coverage[..., None]
+    cores = cores.transpose(0, 2, 1, 3, 4).reshape(n * pitch, n * pitch, 3)
+    field = np.clip(cores + spread * haze * (1 - cores), 0, 1)
+    rgb_out = paper + ((0 if light else 255) - paper) * field
+    return Image.fromarray(rgb_out.astype("uint8"))
 
 
 def signature(draw, x, y, accent):
@@ -63,7 +79,7 @@ def signature(draw, x, y, accent):
     ):
         for col in cols:
             u, v = x + 21 * col, y + 21 * row
-            draw.ellipse((u, v, u + 16, v + 16), fill=accent)
+            draw.rounded_rectangle((u, v, u + 16, v + 16), radius=4, fill=accent)
 
 
 def cover(art, theme):
