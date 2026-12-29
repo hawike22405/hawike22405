@@ -1,0 +1,53 @@
+{
+  "start": "2026-06-30",
+  "end": "2026-12-28",
+  "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    20,
+    124,
+    0,
+    137,
+    48,
+    13,
+    2,
+    0,
+    22,
+    10,
+    0,
+    2,
+    61,
+    22,
+    61,
+    13,
+    0,
+    0,
+    4,
+    52
+  ],
+  "active_days": 46,
+  "repositories": {
+    "hawike22405/DocKavach": 2,
+    "hawike22405/DocKavach_v2": 2,
+    "hawike22405/Panaroma-Workspace-Switcher": 2,
+    "hawike22405/Pong-Game": 1,
+    "hawike22405/Redis_Rate_Limiter": 2,
+    "hawike22405/SP_Ryoku_Config": 1,
+    "hawike22405/hawike22405": 3,
+    "hawike22405/lorenz-blake3-cipher": 2,
+    "hawike22405/ridekolkata": 2,
+    "hawike22405/sentinel": 0,
+    "hawike22405/sysops": 2,
+    "hawike22405/zen-orbit-wheel": 1
+  },
+  "pull_requests": {
+    "https://github.com/Ryoku-dev/ryostore/pull/287": "MERGED",
+    "https://github.com/Ryoku-dev/ryoku/pull/1344": "OPEN",
+    "https://github.com/ankan-web/Competitive_Programming/pull/9": "MERGED",
+    "https://github.com/Ryoku-dev/ryofiles/pull/1": "CLOSED"
+  }
+}
