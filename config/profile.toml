@@ -1,0 +1,54 @@
+[identity]
+name = "Sayan Pal"
+mark = "HAWIKE"
+login = "hawike22405"
+github_id = 176501116
+school = "Adamas University"
+subject = "Computer science"
+email = "gamesrfun22405@gmail.com"
+linkedin = "https://www.linkedin.com/in/sayan-pal-446b9a238/"
+
+[artwork]
+grid = 144
+cover_grid = 108
+pitch = 6
+quality = 95
+cover_quality = 87
+
+[dark]
+paper = "#09090B"
+type = "#F6F5F1"
+secondary = "#C1C0C6"
+accent = "#FF4754"
+rule = "#55555D"
+
+[light]
+paper = "#F5F2EA"
+type = "#191819"
+secondary = "#504843"
+accent = "#B4172E"
+rule = "#A7A098"
+
+[metrics]
+weeks = 26
+projects = ["lorenz-blake3-cipher", "Panaroma-Workspace-Switcher", "DocKavach_v2", "Redis_Rate_Limiter"]
+
+[[contributions]]
+repo = "Ryoku-dev/ryostore"
+number = 287
+summary = "Made the Shima Wi-Fi list scroll past the first eight networks."
+
+[[contributions]]
+repo = "Ryoku-dev/ryoku"
+number = 1344
+summary = "Added an opt-in audio setting for custom shell reload videos."
+
+[[contributions]]
+repo = "ankan-web/Competitive_Programming"
+number = 9
+summary = "Repaired pull request validation and retry handling for a course repository."
+
+[[contributions]]
+repo = "Ryoku-dev/ryofiles"
+number = 1
+summary = "Proposed reading localized folder names from XDG. The maintainer [confirmed an independent fix](https://github.com/Ryoku-dev/ryofiles/pull/1#issuecomment-8161221204)."
