@@ -1,68 +1,82 @@
-name: Update profile card
+name: Engineering profile
 
 on:
+  pull_request:
   schedule:
-    # Runs every 6 hours so the LOC counter and ASCII art stay fresh.
-    - cron: "0 */6 * * *"
-  workflow_dispatch: {}
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "generate_card.py"
-      - "count_loc.py"
-      - ".github/workflows/update-card.yml"
+      - 'config/**'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - 'assets/type/**'
+      - 'assets/projects/**'
+      - '.github/workflows/update-card.yml'
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: profile-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  update-card:
-    runs-on: ubuntu-latest
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          python-version: "3.11"
-
-      - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-dejavu-core cloc
-
-      - name: Install Python dependencies
-        run: pip install -r requirements.txt
-
-      - name: Count lines of code across all repos
-        run: python count_loc.py
-
-      - name: Generate card
-        run: python generate_card.py
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: pacman/package-lock.json
-
-      - name: Install Pac-Man dependencies
-        working-directory: ./pacman
-        run: npm ci
-
-      - name: Generate Pac-Man contribution outputs
-        working-directory: ./pacman
+          python-version: '3.13'
+          cache: pip
+      - run: "python -m pip install --only-binary=:all: -r requirements.txt"
+      - run: python -m unittest discover -s tests -v
+      - name: Verify checked-in snapshot
+        if: github.event_name == 'pull_request'
+        run: python -m scripts.build --check
+      - name: Exercise GitHub integration without publishing
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
-          GITHUB_USERNAME: ${{ github.repository_owner }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run generate
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.build --live --dry-run
 
-      - name: Commit and push if changed
+  refresh:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: "python -m pip install --only-binary=:all: -r requirements.txt"
+      - name: Generate and validate in staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.build --live
+      - name: Publish only changed outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          git add -- README.md assets/hero assets/artwork assets/telemetry data/activity.json data/source.json data/weeks.csv
+          if git diff --cached --quiet; then
+            echo "No profile changes."
+            exit 0
+          fi
+          git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile-card.svg loc-badge.json loc-data.json pacman/dist/
-          git diff --staged --quiet || git commit -m "chore: auto-update profile card & LOC stats"
-          git push
+          git commit -m "chore: refresh profile artwork and public measurements"
+          gh auth setup-git
+          git push origin HEAD:main
