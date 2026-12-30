@@ -36,6 +36,46 @@ class SourceCounts(unittest.TestCase):
                 )
         self.assertEqual(_extension(PurePosixPath("src/page.TsX")), ".tsx")
 
+    def test_nested_source_is_unique_per_blob_and_extension(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            repo = root / "fixture"
+            nested = repo / "src" / "commands"
+            nested.mkdir(parents=True)
+            for name in ("first.JS", "duplicate.js", "same.ts"):
+                (nested / name).write_text("const value = 1;\n")
+            git = ("-C", repo)
+            count_loc._git(*git, "init", "-q")
+            count_loc._git(*git, "add", "src")
+            count_loc._git(
+                *git,
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=test@example.org",
+                "commit",
+                "--no-gpg-sign",
+                "-qm",
+                "Nested sources",
+            )
+            sha = count_loc._git(*git, "rev-parse", "HEAD").decode().strip()
+            # Use real Git commands and an offline stand-in for the cloc report.
+            tool = root / "cloc.pl"
+            tool.write_text(
+                """print '{"JavaScript":{"code":1},"TypeScript":{"code":1},"SUM":{"nFiles":2}}';"""
+            )
+            result = count_loc._count(repo.as_uri(), sha, root, tool)
+            self.assertEqual(result, {"JavaScript": 1, "TypeScript": 1})
+            self.assertEqual(
+                sorted(p.suffix for p in (root / "files").iterdir()), [".js", ".ts"]
+            )
+            tool.write_text("""print '{"JavaScript":{"code":1},"SUM":{"nFiles":1}}';""")
+            with (
+                TemporaryDirectory() as other,
+                self.assertRaisesRegex(RuntimeError, "cloc skipped"),
+            ):
+                count_loc._count(repo.as_uri(), sha, Path(other), tool)
+
     def cached(self):
         return {
             "sha": "a" * 40,

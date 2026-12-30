@@ -101,13 +101,14 @@ def _count(url, sha, folder, tool):
     if _git("-C", repo, "rev-parse", "HEAD").decode().strip() != sha:
         raise RuntimeError("Default branch changed during clone")
     seen = set()
-    for entry in _git("-C", repo, "ls-tree", "-rz", "HEAD").split(b"\0"):
+    for entry in _git("-C", repo, "ls-tree", "-r", "-z", "HEAD").split(b"\0"):
         if not entry.startswith(b"100"):
             continue
         metadata, name = entry.split(b"\t", 1)
         blob = metadata.split()[2].decode()
         ext = _extension(PurePosixPath(name.decode(errors="replace")))
-        if not ext or blob in seen:
+        # The same bytes can be source in more than one language.
+        if not ext or (blob, ext) in seen:
             continue
         source = _git("-C", repo, "cat-file", "blob", blob)
         if not source.strip() or re.search(
@@ -116,7 +117,7 @@ def _count(url, sha, folder, tool):
         ):
             continue
         (files / (blob + ext)).write_bytes(source)
-        seen.add(blob)
+        seen.add((blob, ext))
     if not seen:
         return {}
     report = json.loads(

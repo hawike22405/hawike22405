@@ -116,7 +116,9 @@ class Pipeline(unittest.TestCase):
         # must reach the live job, which refreshes the actual snapshot.
         for entry in self.source.values():
             entry["methodology"] = build.methodology()
-        (self.root / "data/source.json").write_text(json.dumps(self.source))
+        (self.root / "data/source.json").write_text(
+            json.dumps(self.source, indent=2, sort_keys=True) + "\n"
+        )
 
     def files(self):
         return {
