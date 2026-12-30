@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 
 from PIL import ImageColor
 
-from scripts import directory
+from scripts import brand, directory
 from scripts.design import ROOT, THEMES
 
 
@@ -78,15 +78,24 @@ class Directory(unittest.TestCase):
         for theme in THEMES.values():
             for title, item in directory.CONTACTS.items():
                 name = item["mark"]
-                key = {"github": "invertocat", "envelope": "accent"}.get(name, "type")
+                ink = brand.inks(title, theme)[0]
                 image = directory.contact(theme, title, name)
                 mark = image.crop((36, 38, 115, 112))
-                self.assertIn(ImageColor.getrgb(theme[key]), mark.get_flattened_data())
+                pixels = mark.get_flattened_data()
+                self.assertTrue(
+                    any(c != ImageColor.getrgb(theme["paper"]) for c in pixels)
+                )
+                if name != "instagram":
+                    self.assertIn(ImageColor.getrgb(ink), pixels)
+                self.assertIn(
+                    ImageColor.getrgb(ink),
+                    image.crop((140, 0, 520, 135)).get_flattened_data(),
+                )
 
     def test_labels_fit_and_themes_differ(self):
         dark, light = [dict(directory.images(theme)) for theme in THEMES.values()]
         self.assertEqual(dark.keys(), light.keys())
-        self.assertEqual(len(dark), len(directory.CONTACTS) + 1)
+        self.assertEqual(len(dark), len(directory.CONTACTS) + 5)
         for key in dark:
             self.assertEqual(dark[key].size, light[key].size)
             self.assertNotEqual(dark[key].tobytes(), light[key].tobytes())

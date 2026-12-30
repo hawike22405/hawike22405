@@ -1,0 +1,111 @@
+# Base swatches before background adaptation. See docs/brands.md for sources.
+[colors]
+"Linux" = ["#FCC624"]
+"Hyprland" = ["#00E5D0", "#00A8F4"]
+"Wayland" = ["#FFBC00"]
+"Quickshell" = ["#359757"]
+"QML" = ["#41CD52"]
+"GLSL" = ["#5586A4"]
+"Lua" = ["#000080"]
+
+"Rust" = ["#B56035"]
+"BLAKE3" = ["#000000", "#FFFFFF"]
+"CUDA experiments" = ["#76B900"]
+"NumPy" = ["#4DABCF", "#4D77CF"]
+"Pillow" = ["#90B0F0", "#A08060"]
+"OpenCV" = ["#5C3EE8", "#FF2A44", "#8BDA67"]
+"PaddleOCR" = ["#0062B0"]
+
+"TypeScript" = ["#3178C6"]
+"JavaScript" = ["#F7DF1E"]
+"React" = ["#61DAFB", "#087EA4"]
+"Next.js" = ["#000000", "#FFFFFF"]
+"Tailwind CSS" = ["#06B6D4"]
+"Three.js" = ["#000000", "#FFFFFF"]
+"Vite" = ["#9135FF"]
+
+"Python" = ["#3776AB", "#FFD43B"]
+"FastAPI" = ["#009688"]
+"Flask" = ["#3BABC3"]
+"Node.js" = ["#5FA04E"]
+"Express" = ["#000000", "#FFFFFF"]
+"Socket.IO" = ["#000000", "#FFFFFF"]
+"Redis" = ["#FF4438"]
+"MongoDB" = ["#47A248"]
+
+"Bash and shell scripting" = ["#4EAA25"]
+"PowerShell" = ["#2C5591"]
+"systemd" = ["#000000", "#FFFFFF"]
+"Git" = ["#F03C2E"]
+"GitHub" = ["#000000", "#FFFFFF"]
+"GitHub Actions" = ["#2088FF"]
+"Docker" = ["#6172FF"]
+"npm" = ["#CB3837"]
+
+"C" = ["#5C8DBC"]
+"C++" = ["#00599C"]
+"Java" = ["#F29111", "#EA2D2E"]
+"HTML5" = ["#E34F26"]
+"CSS3" = ["#1572B6"]
+"MySQL" = ["#4479A1", "#F29111"]
+"PostgreSQL" = ["#336791"]
+"LaTeX" = ["#008080"]
+
+"Cisco Packet Tracer" = ["#1BA0D7"]
+"SIM8085" = ["#000000", "#FFFFFF"]
+"VHDL simulation" = ["#ADB2CB"]
+
+"CachyOS" = ["#00AA88"]
+"Ryoku Linux" = ["#EBE2D6", "#000000"]
+"Arch Linux" = ["#1793D1"]
+"Linux Mint" = ["#86BE43"]
+"Kali Linux" = ["#367BF0"]
+"Omarchy" = ["#9ECE6A"]
+"KDE Plasma" = ["#1D99F3"]
+"GNOME" = ["#4A86CF"]
+
+"Windows" = ["#0078D4"]
+"macOS" = ["#000000", "#FFFFFF"]
+"VS Code" = ["#007ACC"]
+"Windows Terminal" = ["#4D4D4D"]
+"Zsh" = ["#F15A24"]
+"TTY" = ["#000000", "#FFFFFF"]
+
+"Vercel" = ["#000000", "#FFFFFF"]
+"Railway" = ["#000000", "#FFFFFF"]
+
+"Adobe Photoshop" = ["#31A8FF", "#001E36"]
+"Blender" = ["#E87D0D", "#265787"]
+"Figma" = ["#F24E1E", "#FF7262", "#A259FF", "#1ABCFE", "#0ACF83"]
+"Canva" = ["#00C4CC", "#7D2AE8"]
+
+"Email" = ["#EA4335"]
+"LinkedIn" = ["#0A66C2"]
+"Instagram" = ["#FF0069", "#FF7A00", "#D300C5"]
+"X (Twitter)" = ["#000000", "#FFFFFF"]
+"Reddit" = ["#FF4500"]
+
+"Shell" = ["#4EAA25"]
+"HTML" = ["#E34F26"]
+"CSS" = ["#1572B6"]
+"VHDL" = ["#ADB2CB"]
+"CUDA" = ["#76B900"]
+
+[marks]
+"Rust" = "rust"
+"Linux" = "linux"
+"React" = "react"
+"Python" = "python"
+"TypeScript" = "typescript"
+"Docker" = "docker"
+"Git" = "git-alt"
+"Figma" = "figma"
+"Java" = "java"
+"Windows" = "windows"
+"JavaScript" = "js"
+"Node.js" = "node-js"
+"npm" = "npm"
+"HTML5" = "html5"
+"CSS3" = "css3-alt"
+"C++" = "cplusplus"
+"Redis" = "redis"

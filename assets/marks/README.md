@@ -4,4 +4,6 @@ The Rust, Linux, React, Python, LinkedIn, Instagram, X and Reddit marks and the 
 
 The GitHub profile link uses the black or white Invertocat from the [GitHub brand kit](https://brand.github.com/foundations/logo). Its coverage comes from `GitHub_Invertocat_Black.svg` in the [logo download](https://brand.github.com/GitHub_Logos.zip), locally named `github.svg`. Early contact studies used the Font Awesome GitHub icon. Linux's Tux was created by Larry Ewing using GIMP. All trademarks belong to their respective owners. These marks identify tools and destinations without implying endorsement.
 
+See [color and symbol references](../../docs/brands.md#rendering-and-credits) for the additional Font Awesome and Devicon masks, licenses and two-color Python conversion.
+
 The PNGs here are single-channel coverage masks. For a new mark, check the license and source, add a credit here and run `uv run studies/marks.py /path/to/reviewed/name.svg` from the repository root. The importer is for trusted, reviewed monochrome artwork only. Neither SVG downloads nor Cairo are needed in Actions.
