@@ -42,10 +42,15 @@ class SourceCounts(unittest.TestCase):
             repo = root / "fixture"
             nested = repo / "src" / "commands"
             nested.mkdir(parents=True)
+            # The source exceeds the initial transfer filter. It must still
+            # reach cloc, while the large non-source blob can stay remote.
+            source = "const value = '" + "x" * (130 * 1024) + "';\n"
             for name in ("first.JS", "duplicate.js", "same.ts"):
-                (nested / name).write_text("const value = 1;\n")
+                (nested / name).write_text(source)
+            (nested / "capture.bin").write_bytes(bytes(140 * 1024))
             git = ("-C", repo)
             count_loc._git(*git, "init", "-q")
+            count_loc._git(*git, "config", "uploadpack.allowFilter", "true")
             count_loc._git(*git, "add", "src")
             count_loc._git(
                 *git,
@@ -66,6 +71,8 @@ class SourceCounts(unittest.TestCase):
             )
             result = count_loc._count(repo.as_uri(), sha, root, tool)
             self.assertEqual(result, {"JavaScript": 1, "TypeScript": 1})
+            for path in (root / "files").iterdir():
+                self.assertEqual(path.read_text(), source)
             self.assertEqual(
                 sorted(p.suffix for p in (root / "files").iterdir()), [".js", ".ts"]
             )

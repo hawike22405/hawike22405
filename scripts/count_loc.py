@@ -93,6 +93,9 @@ def _count(url, sha, folder, tool):
         "-q",
         "--bare",
         "--depth=1",
+        # Defer large captures and datasets. Git fetches any selected large
+        # source blob on demand when cat-file reads it below.
+        "--filter=blob:limit=128k",
         "--no-tags",
         "--no-recurse-submodules",
         url,
