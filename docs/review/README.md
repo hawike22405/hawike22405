@@ -4,14 +4,14 @@ Updated on 30 December 2026. [Open the branch on GitHub](https://github.com/hawi
 
 ## Hosted screenshots
 
-These are article captures in an isolated Chromium 161 session. Before preserves the 29 December public profile. After shows [the updated branch](https://github.com/hawike22405/hawike22405/tree/ee5e6a4250f7508f4182ddc91193666fe27fde2f#readme) served by GitHub on 30 December. The branch uses GitHub's repository typography. The public profile still uses the default branch.
+These are article captures in an isolated Chromium 161 session. Before preserves the 29 December public profile. After shows [the updated branch](https://github.com/hawike22405/hawike22405/tree/3df4637d562be3b93e6d135a4b8aa02466a1bf54#readme) served by GitHub on 30 December. The branch uses GitHub's repository typography. The public profile still uses the default branch.
 
 | Browser width | Before | After |
 | --- | --- | --- |
 | 1,376 px | [Dark](before-dark.webp) · [Light](before-light.webp) | [Dark](after-dark.webp) · [Light](after-light.webp) |
 | 390 px | [Dark](before-mobile-dark.webp) · [Light](before-mobile-light.webp) | [Dark](after-mobile-dark.webp) · [Light](after-mobile-light.webp) |
 
-The new hosted article measured 838 and 324 CSS px across. Both had zero excess scroll width. All 13 images decoded and selected the expected theme. The six anchor destinations survived GitHub’s sanitizer, as did the separate link to the portrait guide. At the narrower width, each contact link measured 107 × 31 px. Opening the text directory caused no overflow. With all image requests blocked at 324 px, every inventory name and all six text links remained readable in both themes. The old article measured 846 and 308 px. Some old external widgets returned errors or were still animating at capture. Screenshots are compressed for review.
+The new hosted article measured 838 and 324 CSS px across. Both had zero excess scroll width. All 15 images decoded, selected the expected theme and matched the checked-in bytes in all four captures. At 390 px, both directory plates switched to their compact layouts. The six anchor destinations survived GitHub’s sanitizer, as did the separate link to the portrait guide. At the narrower width, each contact link measured 107 × 31 px. Opening the three text disclosures caused no overflow. With all image requests blocked at both widths, every inventory name and all six text links remained readable in both themes. The old article measured 846 and 308 px. Some old external widgets returned errors or were still animating at capture. Screenshots are compressed for review.
 
 ## Technology and contact studies
 
@@ -20,11 +20,25 @@ The new hosted article measured 838 and 324 CSS px across. Both had zero excess 
 | Technology | [Dark](technology-dark.webp) · [Light](technology-light.webp) | [Dark](stack-dark.webp) · [Light](stack-light.webp) |
 | Contact | [Dark](contact-dark.webp) · [Light](contact-light.webp) | [Dark](links-dark.webp) · [Light](links-light.webp) |
 
-The studies show the graphical part of each option at 780 and 320 px, top to bottom. The hosted results are crops of the actual branch article.
+The original studies compare three layouts per section at 780 and 320 px. They predate the color pass. The result column shows crops of the hosted README.
 
-- **Technology** — The two-column index tied each mark to an application, but its captions were hard to scan on mobile. The screened row gave the names more room. The four-line table made the pairings explicit but the 320 px version reduced the labels to about 10 px. The final row pairs each technology with a tool from the corresponding project in reading order. Rust and Python have enough solid area for a dot screen. The fine contours of Tux and React stay solid. All 68 directory entries remain searchable outside the image, with coursework and other tools separated from project use.
-- **Contact** — The six-across strip reduced the names to about 8 px. The handle directory made long URLs dominate and required small text. The two-row version preserves a separate tap target for each address, with professional links first. The final version keeps brand marks monochrome, reserves crimson for email, and moves copyable addresses into a native disclosure. [Sources and licenses](../../assets/marks/README.md)
-- **Rendering cost** — Both sections use the existing font and local masks. The final lossless WebP graphics add about 50 kB per theme. The provisional PNGs were over 120 kB per theme. All options were evaluated as static compositions. No remote logo service or web font is requested.
+- **Technology** — The two-column and four-line experiments squeezed the pairing captions to about 10 px on phones. The four featured pairs follow the project order and leave room for full names. The index underneath sets 37 project entries and 31 coursework and exploration entries in rows with measured word wrapping. It moves category titles above the rows on narrow screens. Rust keeps a screened silhouette. Python gets two interlocking colors. Figma keeps its five lobes. Fine outlines stay solid. A reader can expand both lists as native text.
+- **Contacts** — Six across reduced the labels to about 8 px. A directory of handles gave too much space to long URLs. Two rows keep the professional destinations first, with six distinct anchors and a disclosure for copyable handles. Each mark and label uses its own palette on the same paper.
+- **Contrast** — Across 110 swatches the lowest measured text contrast after 8-bit conversion was 4.5004 to 1 on dark and 4.5006 to 1 on light. This measures solid foregrounds against the actual paper, excluding antialiased edges. Tests check hue, monochrome switching, the Instagram gradient and 17 small technology masks. [Sources and licenses](../brands.md) · [Regression tests](../../tests/test_brand.py)
+
+## Contribution city
+
+[Hosted dark](activity-dark.webp) · [Hosted light](activity-light.webp) · [Daily data](../../data/days.csv) · [Projection and counting](../maintenance.md#contribution-city)
+
+| Same 182 dates | Observation at 800 px |
+| --- | --- |
+| [Crimson, linear](city-crimson.webp) | Matches the cover accent but compresses the shorter buildings into nearly identical plinths. |
+| [Green, square root](city-green.webp) | Resolves low counts and creates a clear silhouette. The single material leaves repository language out of the picture. |
+| [Language colors, square root](city-languages.webp) | The selected version gives each day one material, including a neutral one where evidence is insufficient. A key uses the same three faces as the buildings. |
+
+The renderer uses solid RGB masonry, two differently lit walls, a recessed roof, staggered joints and inset windows. Windows are architectural detail. Height encodes the daily count. The previous dot chart had no depth. In this projection, close towers can hide shorter ones, especially on phones. The daily table makes every value and language available independently of color and visibility.
+
+From 1 July through 29 December 2026 the calendar showed **600 contributions on 47 days**, a peak of **56** on 1 September, an ending streak of **4** and a longest run of **8** days. TypeScript led on 17 days, Python on 16, JavaScript on four and QML on one. Nine days lacked a unique attributable leader. These are commit-weighted current repository languages. GitHub does not identify the language of each modified line in this query.
 
 ## Profile width checks
 
@@ -32,11 +46,11 @@ The second pass uses the profile's 14 px Markdown context with CSS fetched from 
 
 | Content width | Dark | Light | Height | Overflow |
 | ---: | --- | --- | ---: | ---: |
-| 800 px | [View](dark-800.webp) | [View](light-800.webp) | 3,351 px | 0 |
-| 760 px | [View](dark-760.webp) | [View](light-760.webp) | 3,306 px | 0 |
-| 600 px | [View](dark-600.webp) | [View](light-600.webp) | 3,148 px | 0 |
-| 390 px | [View](dark-390.webp) | [View](light-390.webp) | 3,112 px | 0 |
-| 320 px | [View](dark-320.webp) | [View](light-320.webp) | 3,212 px | 0 |
+| 800 px | [View](dark-800.webp) | [View](light-800.webp) | 4,322 px | 0 |
+| 760 px | [View](dark-760.webp) | [View](light-760.webp) | 4,226 px | 0 |
+| 600 px | [View](dark-600.webp) | [View](light-600.webp) | 3,778 px | 0 |
+| 390 px | [View](dark-390.webp) | [View](light-390.webp) | 4,060 px | 0 |
+| 320 px | [View](dark-320.webp) | [View](light-320.webp) | 3,869 px | 0 |
 
 To repeat, install the optional [Playwright](../../studies/preview.py) test dependency with `uv run --with playwright==1.66.1 playwright install chromium --only-shell`. Run `uv run studies/preview.py` with an authenticated GitHub CLI. The harness checks theme selection, decoding, aspect ratios within one pixel, image alternatives, native inventory, contact targets, expanded text links and horizontal bounds. It saves PNGs under .preview. No test code runs in the README.
 
@@ -44,7 +58,7 @@ GitHub documents [theme-aware pictures](https://docs.github.com/en/get-started/w
 
 ### Image dimensions and fallbacks
 
-All 13 images use the light edition as the static fallback. With GitHub-rendered markup and profile CSS in Chromium, explicit intrinsic sizes on the img or matched source distorted the artwork. A 2,160 × 810 cover rendered at 320 × 810 and 800 × 810. The 520 × 150 contact source overrode the tile width and filled 320 × 150. With percentage widths alone the same elements measured 320 × 120, 800 × 300 and 106 × 30 respectively. The README keeps proportional scaling. Content can shift while images load. [Design re-review](https://github.com/hawike22405/hawike22405/pull/1#issuecomment-8208733245)
+All 15 images use the light edition as the static fallback. With GitHub-rendered markup and profile CSS in Chromium, explicit intrinsic sizes on the img or matched source distorted the artwork. A 2,160 × 810 cover rendered at 320 × 810 and 800 × 810. The 520 × 150 contact source overrode the tile width and filled 320 × 150. With percentage widths alone the same elements measured 320 × 120, 800 × 300 and 106 × 30 respectively. The README keeps proportional scaling. Content can shift while images load. [Design re-review](https://github.com/hawike22405/hawike22405/pull/1#issuecomment-8208733245)
 
 ## Payload and verification
 
@@ -53,20 +67,23 @@ All 13 images use the light edition as the static fallback. With GitHub-rendered
 | Cover | 117,820 | 255,498 |
 | Cover plus first project | 285,034 | 422,596 |
 | Four exhibits | 310,915 | 310,323 |
-| Project pairs | 32,572 | 31,158 |
-| Six linked contact images | 18,184 | 18,596 |
-| Calendar | 22,235 | 22,119 |
-| All 13 README images | 501,726 | 637,694 |
+| Project pairs | 40,636 | 41,154 |
+| Two directories, desktop | 136,518 | 138,258 |
+| Two directories, compact | 130,020 | 130,884 |
+| Six linked contact images | 20,744 | 20,514 |
+| City and key | 182,384 | 190,094 |
+| Previous 13 images | 501,726 | 637,694 |
+| Current 15 images, desktop | 809,017 | 955,841 |
+| Current 15 images, compact | 802,519 | 948,467 |
 | Separate 1,728 px field, on demand | 481,842 | 1,342,272 |
 
-These are file sizes, excluding GitHub chrome, network headers, browser cache and review files. The covers differ in transfer cost because the ink field covers more of the light plate. The cover and first project fit the 500 kB target even with the ciphertext preview. The entire set of README images stays under 640 kB per theme. The full-resolution fields, typeface and comparison studies are never requested by the README.
+These are the selected files’ byte lengths before transport headers. Desktop and compact rows are alternatives. The added cost comes mainly from two lossless text plates and the detailed isometric calendar. Only the selected theme and directory width load. The cover and first exhibit remain unchanged and together stay below 500 kB. The full-size portrait, typeface, masks, studies and review captures do not load with the profile.
 
-- Of 23 distinct HTTPS destinations in the profile, all 19 GitHub links and Instagram returned the expected pages. LinkedIn, X and Reddit limited automated access. See the [contact checks](../evidence.md#public-contacts) for the evidence and limitations.
-- [PR verification](https://github.com/hawike22405/hawike22405/actions/runs/52671643444) passed 34 tests, offline snapshot validation and a live read-only build. The main-only publishing job was skipped. A local forced live recount returned 9,856 source lines. The next live refresh advanced the calendar to 29 December. Its repeat wrote no changes. The read-only offline dry run, Ruff and actionlint 1.7.12 also passed.
-- A normal merge of main at `5d9ab65` kept the two retired outputs deleted. Their only incoming changes were timestamps. The merge tree matched the pre-merge redesign. The [cache fix](https://github.com/hawike22405/hawike22405/pull/1#discussion_r5093903706) and [six further findings](https://github.com/hawike22405/hawike22405/pull/1#issuecomment-8208554256) have test evidence.
+- All 19 GitHub destinations returned HTTP 200. Instagram, X and Reddit also returned 200, which can include access screens. LinkedIn returned 999. See [contact checks](../evidence.md#public-contacts) for the original destinations and limitations.
+- Local verification ran 63 tests, offline validation and dry run, live generation, a forced live dry run, Ruff and actionlint 1.7.12. Two unfiltered clone attempts hit the 90-second limit. Deferring large blobs restored the full recount. The four projects still contained 9,856 source lines. A local Git fixture tests that selected files larger than the transfer threshold still reach the counter. [PR checks](https://github.com/hawike22405/hawike22405/pull/1/checks) run read-only. Publishing requires a trusted main run.
+- Normal merges of main at `5d9ab65` and `3bd4f83` kept the two retired outputs deleted. Their only incoming changes were timestamps. Both merge trees matched their respective pre-merge redesigns. The [cache fix](https://github.com/hawike22405/hawike22405/pull/1#discussion_r5093903706) and [six further findings](https://github.com/hawike22405/hawike22405/pull/1#issuecomment-8208554256) have test evidence.
 - A second review questioned [recursive traversal](https://github.com/hawike22405/hawike22405/pull/1#discussion_r5093955129) and [language attribution](https://github.com/hawike22405/hawike22405/pull/1#discussion_r5093955343). Git returned identical trees for the combined and separated flags. A real nested fixture with duplicate .JS and .js files and a .ts copy now counts one line of JavaScript and one of TypeScript. The four live projects retained the same totals after a forced recount.
-- The weekly rule was 2.69:1 on dark paper and 2.31:1 on light paper. It now measures 3.66:1 and 3.58:1 respectively. The accent dots remain stronger at 5.95:1 and 6.05:1. The same rule frames the shader capture and carries the Redis request sequence. [Contrast and pixel checks](../../tests/test_themes.py)
-- The 26 weeks ending 29 December contain 600 contributions on 47 active days. [Measurement notes](../maintenance.md#measurements) preserve the previous calendar comparison. The [evidence log](../evidence.md) distinguishes the recorded research run, historical archive and 22-input pilot.
+- The old rule measured 2.69 to 1 on dark paper and 2.31 to 1 on light. The current rule measures 3.66 and 3.58 against paper. A second check against the adjacent ground tile caught an initial 2.85 on light. Lightening that tile brought both themes to about 3.10. [Grid and geometry tests](../../tests/test_skyline.py) · [Project framing](../../tests/test_themes.py)
 
 ## Design decisions
 
@@ -77,7 +94,7 @@ The [2026 design retrospective](https://www.creativebloq.com/features/what-2026-
 Review lenses below describe design judgments, not an external user study.
 
 - **Designer** — the original circular emitters were too hard beside the supplied reference. A second pass used a softer squared aperture and two diffusion scales. The letter H replaced the generic four-point masthead.
-- **Engineer** — actual bytes, an offscreen shader, an OpenCV mask and HTTP responses replace stock project cards. The chart is backed by a CSV.
+- **Engineer** — actual bytes, an offscreen shader, an OpenCV mask and HTTP responses replace stock project cards. The city and the two CSVs share one daily series.
 - **Maintainer** — an invalid upstream response must leave the published snapshot intact. Read-only PR checks and staging precede the only writer.
 - **Recruiter** — the school line was illegible inside a shrinking cover. It now appears in the first sentence. Project titles lead directly to source.
 - **Research supervisor** — the CPU/CUDA finding is qualified by pilot size, exact recovery by its recorded scope, and the prototype by an explicit security limitation.
@@ -90,7 +107,7 @@ These are subjective scores on a ten-point scale. The exact tests and unverified
 
 | Criterion | Score | Basis |
 | --- | ---: | --- |
-| Originality | 9.3 | A custom H, avatar field and activity marks use the same geometry. |
+| Originality | 9.3 | The custom H and portrait share an aperture. The calendar carries the same rhythm into masonry. |
 | Braille artwork fidelity | 9.1 | Five prototypes and three diffusion trials. Native avatar hues win over the reference palette. The finest points merge on small screens. |
 | Typography | 9.0 | Subset Inter Tight for the cover and diagrams. GitHub controls all prose. |
 | Composition | 9.1 | The first project's comparison fits early in the page, with a single reading order. |
@@ -101,9 +118,9 @@ These are subjective scores on a ten-point scale. The exact tests and unverified
 | Dark theme | 9.2 | Cover type contrast 18.2 to 1. Shadow detail remains subtle. |
 | Light theme | 9.0 | Warm substrate and ink coverage. Cover type contrast 15.8 to 1. |
 | Mobile | 9.0 | Ten combinations pass, plus hosted narrow captures. Small labels are supplemented in text. |
-| Accessibility | 8.8 | Thirteen image alternatives, six text fallbacks and measured baseline contrast. No screen reader session. |
+| Accessibility | 8.8 | Fifteen image alternatives, native directories and exact daily values. Small calendar labels and no screen reader session. |
 | GitHub compatibility | 9.3 | Both hosted themes resolved the expected assets. Final profile context awaits merge. |
-| Loading performance | 9.4 | The larger theme uses 637,694 image bytes. No network speed claim. |
+| Loading performance | 9.4 | The larger desktop edition uses 955,841 image bytes. No network speed claim. |
 | Automation reliability | 8.9 | Real read-only integration passed. Publication and future scheduled runs still need observation. |
 | Maintainability | 9.0 | Two runtime dependencies, pinned actions, reproducible checks. Manual exhibit captures need more tools. |
 | Absence of generic filler | 9.3 | Each featured visual has an inspectable source. Scores and design commentary stay off the public profile. |
