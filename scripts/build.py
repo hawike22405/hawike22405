@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from . import artwork, github, telemetry
-from .count_loc import count_projects
+from .count_loc import count_projects, methodology
 from .design import CONFIG, PROJECTS, ROOT, THEMES
 
 WEEKS = CONFIG["metrics"]["weeks"]
@@ -41,10 +41,12 @@ def check_data(activity, source):
         activity["repositories"]
     ):
         raise ValueError("Missing project")
+    fingerprint = methodology()
     for metrics in source.values():
         counts = metrics["languages"].values()
         if (
             not re.fullmatch("[a-f0-9]{40}", metrics["sha"])
+            or metrics.get("methodology") != fingerprint
             or metrics["code"] != sum(counts)
             or not metrics["code"]
             or any(type(x) is not int or x < 0 for x in counts)
@@ -136,7 +138,8 @@ def build(*, live=False, dry_run=False, recount=False, root=ROOT):
         (stage / "README.md").write_text(telemetry.readme(activity, source))
         validate(stage)
         if dry_run:
-            print("Live generation validated without publishing.")
+            mode = "Live generation" if live else "Offline snapshot"
+            print(f"{mode} validated without publishing.")
             return
         for path in sorted(stage.rglob("*")):
             if path.is_file():

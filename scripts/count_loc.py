@@ -50,6 +50,14 @@ SKIP = {
 }
 
 
+def methodology() -> str:
+    """Fingerprint this whole counter and its effective rules across checkouts."""
+    rules = [sorted(EXTENSIONS), sorted(SKIP), CLOC_URL, CLOC_SHA256]
+    # Text mode normalizes CRLF. Do not include the location of the checkout.
+    source = Path(__file__).read_text(encoding="utf-8")
+    return hashlib.sha256(json.dumps([source, rules]).encode("utf-8")).hexdigest()
+
+
 def _cloc(path):
     if not path.exists():
         with urlopen(CLOC_URL, timeout=25) as response:
@@ -67,7 +75,8 @@ def _extension(path):
         return ".bash"  # Panorama's extensionless Bash launcher
     if re.search(r"\.(min|bundle|generated|gen|d)\.", path.name.lower()):
         return None
-    return path.suffix if path.suffix in EXTENSIONS else None
+    suffix = path.suffix.lower()
+    return suffix if suffix in EXTENSIONS else None
 
 
 def _git(*args):
@@ -132,9 +141,28 @@ def _count(url, sha, folder, tool):
     return {k: v["code"] for k, v in report.items() if k not in ("header", "SUM")}
 
 
+def _reusable(entry, sha, fingerprint):
+    if not isinstance(entry, dict) or not sha:
+        return False
+    languages = entry.get("languages")
+    return (
+        entry.get("sha") == sha
+        and entry.get("methodology") == fingerprint
+        and type(entry.get("code")) is int
+        and entry["code"] > 0
+        and isinstance(languages, dict)
+        and all(
+            isinstance(name, str) and name.strip() and type(lines) is int and lines >= 0
+            for name, lines in languages.items()
+        )
+        and entry["code"] == sum(languages.values())
+    )
+
+
 def count_projects(repos: list[str], previous: dict) -> dict:
-    """Reuse unchanged commits. Raise on failure so the caller keeps the prior snapshot."""
+    """Reuse valid counts for the same revision and methodology, or recount."""
     result = {}
+    fingerprint = methodology()
     with TemporaryDirectory() as tmp:
         for repo in repos:
             if not re.fullmatch(r"[\w-]+/[\w.-]+", repo, re.ASCII) or repo.endswith(
@@ -146,12 +174,8 @@ def count_projects(repos: list[str], previous: dict) -> dict:
             if head and not re.fullmatch(r"[0-9a-f]{40}\s+HEAD", head):
                 raise ValueError("Unexpected git HEAD")
             sha = head.split()[0] if head else ""
-            old = previous.get(repo, {})
-            if (
-                sha
-                and old.get("sha") == sha
-                and old["code"] == sum(old["languages"].values())
-            ):
+            old = previous.get(repo) if isinstance(previous, dict) else None
+            if _reusable(old, sha, fingerprint):
                 result[repo] = old
                 continue
             with TemporaryDirectory(dir=tmp) as folder:
@@ -160,6 +184,7 @@ def count_projects(repos: list[str], previous: dict) -> dict:
                 )
             result[repo] = {
                 "sha": sha,
+                "methodology": fingerprint,
                 "code": sum(languages.values()),
                 "languages": languages,
             }

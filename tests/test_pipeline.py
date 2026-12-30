@@ -1,7 +1,9 @@
+import io
 import json
 import shutil
 import subprocess
 import unittest
+from contextlib import redirect_stdout
 from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -122,6 +124,50 @@ class Pipeline(unittest.TestCase):
         before = self.files()
         build.build(root=self.root)
         self.assertEqual(before, self.files())
+
+    def test_offline_dry_run(self):
+        before = self.files()
+        with (
+            patch("scripts.github.snapshot") as fetch,
+            patch("scripts.artwork.avatar") as avatar,
+            patch("scripts.build.count_projects") as count,
+            redirect_stdout(io.StringIO()) as log,
+        ):
+            build.build(dry_run=True, root=self.root)
+        for call in (fetch, avatar, count):
+            call.assert_not_called()
+        self.assertEqual(
+            log.getvalue().strip(), "Offline snapshot validated without publishing."
+        )
+        self.assertEqual(before, self.files())
+
+    def test_live_dry_run(self):
+        def render(source, stage):
+            for name in ("hero", "artwork"):
+                shutil.copytree(self.root / "assets" / name, stage / "assets" / name)
+
+        before = self.files()
+        with (
+            patch("scripts.github.snapshot", return_value=self.activity) as fetch,
+            patch("scripts.artwork.avatar") as avatar,
+            patch("scripts.artwork.render", side_effect=render) as draw,
+            patch("scripts.build.count_projects", return_value=self.source) as count,
+            redirect_stdout(io.StringIO()) as log,
+        ):
+            build.build(live=True, dry_run=True, recount=True, root=self.root)
+        for call in (fetch, avatar, draw):
+            call.assert_called_once()
+        count.assert_called_once_with(PROJECTS, {})
+        self.assertEqual(
+            log.getvalue().splitlines()[-1],
+            "Live generation validated without publishing.",
+        )
+        self.assertEqual(before, self.files())
+
+    def test_old_counter_rejected(self):
+        self.source[PROJECTS[0]].pop("methodology")
+        with self.assertRaisesRegex(ValueError, "Incomplete source"):
+            build.check_data(self.activity, self.source)
 
     def test_avatar_failure_retains_output(self):
         before = self.files()
