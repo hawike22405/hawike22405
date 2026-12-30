@@ -128,7 +128,7 @@ Each tile is a day. Building height follows the square root of the contribution 
 
 [Daily counts and languages](data/days.csv) · [Weekly totals](data/weeks.csv)
 
-[12 public repositories](https://github.com/hawike22405?tab=repositories) with 20 stars, excluding forks and archives. The four featured projects contain [9,856 source lines](data/source.json), including tests, tools and collaborators’ code. [Counting rules](docs/maintenance.md#measurements)
+[12 public repositories](https://github.com/hawike22405?tab=repositories) with 20 stars, excluding forks and archives. The four featured projects contain [10,112 source lines](data/source.json), including tests, tools and collaborators’ code. [Counting rules](docs/maintenance.md#measurements)
 
 ## Contact
 

@@ -11,17 +11,13 @@
     "sha": "91513b84981175e70f1318fb0e7590f8c2ae7d49"
   },
   "hawike22405/Panaroma-Workspace-Switcher": {
-    "code": 1235,
+    "code": 1491,
     "languages": {
-      "Bourne Again Shell": 8,
-      "Bourne Shell": 64,
-      "GLSL": 80,
-      "Lua": 56,
-      "Python": 442,
-      "QML": 585
+      "Bourne Shell": 1229,
+      "Python": 262
     },
     "methodology": "d63e8a7187b4b563c9a4f81b35b49393ef10c0c5fe742fe9ce6b27d18f791ad6",
-    "sha": "677da7cb8f99d7af8dec54897172a9d9a817bf18"
+    "sha": "14cc17e829f7f5b8ed300b24144315318e666150"
   },
   "hawike22405/Redis_Rate_Limiter": {
     "code": 341,
