@@ -15,7 +15,12 @@ from .count_loc import count_projects, methodology
 from .design import CONFIG, PROJECTS, ROOT, THEMES
 
 WEEKS = CONFIG["metrics"]["weeks"]
-STATIC = ("lorenz.webp", "panorama.webp", "dockavach.webp", "redis.png")
+EXHIBITS = {
+    "lorenz.webp": (1373, 397),
+    "panorama.webp": (1568, 592),
+    "dockavach.webp": (1390, 304),
+    "redis.png": (1400, 264),
+}
 
 
 def load(root):
@@ -76,14 +81,17 @@ def validate(root):
         root / "data/weeks.csv"
     ).read_text() != telemetry.table(activity):
         raise ValueError("Stale README or calendar")
-    if text.count("<picture>") != 2 or re.search(
+    if text.count("<picture>") != 2 + len(EXHIBITS) or re.search(
         r'<(?:script|style|iframe)|!\[\]|<img(?![^>]*alt="[^"]+")', text
     ):
         raise ValueError("Invalid markup")
-    for filename in STATIC:
-        inspect(ROOT / "assets/projects" / filename)
     size = CONFIG["artwork"]["grid"] * CONFIG["artwork"]["pitch"]
     for mode, theme in THEMES.items():
+        for filename, dimensions in EXHIBITS.items():
+            project = f"assets/projects/{mode}/{filename}"
+            if f'srcset="{project}"' not in text:
+                raise ValueError(f"Missing exhibit {project}")
+            inspect(ROOT / project, dimensions)
         inspect(root / f"assets/artwork/{mode}.webp", (size, size))
         inspect(root / f"assets/hero/{mode}.webp", (2160, 810))
         path = root / f"assets/telemetry/{mode}.png"

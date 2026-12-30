@@ -21,14 +21,14 @@ paper = "#09090B"
 type = "#F6F5F1"
 secondary = "#C1C0C6"
 accent = "#FF4754"
-rule = "#55555D"
+rule = "#696971"
 
 [light]
 paper = "#F5F2EA"
 type = "#191819"
 secondary = "#504843"
 accent = "#B4172E"
-rule = "#A7A098"
+rule = "#857E75"
 
 [metrics]
 weeks = 26

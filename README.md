@@ -1,20 +1,26 @@
 <p>
-<a href="docs/artwork.md">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero/light.webp">
   <img width="100%" src="assets/hero/dark.webp" alt="Sayan Pal · HAWIKE · A full-color dot-matrix rendering of my GitHub avatar">
 </picture>
-</a>
 </p>
 
-I’m a computer science student at Adamas University. I build tools for the Linux desktop and use Rust and Python to study how images change during encryption and recovery.
+I’m a computer science student at Adamas University. I build tools for the Linux desktop and use Rust and Python to study how images change during encryption and recovery. [How I made the dot portrait](docs/artwork.md)
 
 ## Selected work
 
 ### [Lorenz–BLAKE3 Image Cipher](https://github.com/hawike22405/lorenz-blake3-cipher)
 
-[![The same tabby cat before encryption and after recovery, with the actual RGB ciphertext payload between them](assets/projects/lorenz.webp)](https://github.com/hawike22405/lorenz-blake3-cipher/tree/master/demo)
+<p>
+<a href="https://github.com/hawike22405/lorenz-blake3-cipher/tree/master/demo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/lorenz.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/lorenz.webp">
+  <img width="100%" src="assets/projects/light/lorenz.webp" alt="Open the recorded demo · The same tabby cat before encryption and after recovery, with the actual RGB ciphertext payload between them">
+</picture>
+</a>
+</p>
 
 Sanju Ghorai and I built a Rust research prototype that combines a fixed-point Lorenz map with keyed BLAKE3. In the [recorded run](https://github.com/hawike22405/lorenz-blake3-cipher/releases/tag/demo-remaster-b3f3ae8), all **405,900 RGB bytes** came back unchanged.
 
@@ -22,7 +28,15 @@ The [historical evaluation](https://github.com/hawike22405/lorenz-blake3-cipher/
 
 ### [Panorama Workspace Switcher](https://github.com/hawike22405/Panaroma-Workspace-Switcher)
 
-[![Three Hyprland desktop captures projected around a cylinder by the Panorama fragment shader](assets/projects/panorama.webp)](https://github.com/hawike22405/Panaroma-Workspace-Switcher/blob/main/src/panorama.frag)
+<p>
+<a href="https://github.com/hawike22405/Panaroma-Workspace-Switcher/blob/main/src/panorama.frag">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/panorama.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/panorama.webp">
+  <img width="100%" src="assets/projects/light/panorama.webp" alt="Read the shader · Three Hyprland desktop captures projected around a cylinder by the Panorama fragment shader">
+</picture>
+</a>
+</p>
 
 A three-finger swipe previews adjacent Hyprland workspaces. My Python helper caches snapshots with grim. Quickshell tracks the gesture in QML while a [GLSL shader](https://github.com/hawike22405/Panaroma-Workspace-Switcher/blob/main/src/panorama.frag) bends the snapshots around a cylinder.
 
@@ -30,13 +44,29 @@ I rendered the shader offscreen with [my Ryoku desktop captures](https://github.
 
 ### [DocKavach v2](https://github.com/hawike22405/DocKavach_v2)
 
-[![Synthetic type under uneven lighting, then the black and white output of the project’s OpenCV preprocessing function](assets/projects/dockavach.webp)](https://github.com/hawike22405/DocKavach_v2/blob/peddle-ocr-working/services/ocr_service.py)
+<p>
+<a href="https://github.com/hawike22405/DocKavach_v2/blob/peddle-ocr-working/services/ocr_service.py">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/dockavach.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/dockavach.webp">
+  <img width="100%" src="assets/projects/light/dockavach.webp" alt="Read the OCR pipeline · Synthetic type under uneven lighting, then the black and white output of the project’s OpenCV preprocessing function">
+</picture>
+</a>
+</p>
 
 Our [team](docs/evidence.md#dockavach-v2) built a Next.js and Flask document screening prototype. OpenCV cleans up the scan before PaddleOCR reads it. For passports, the [pipeline](https://github.com/hawike22405/DocKavach_v2/blob/peddle-ocr-working/services/ocr_service.py) also reads the machine-readable zone separately. The example shows preprocessing on synthetic text.
 
 ### [Redis Rate Limiter](https://github.com/hawike22405/Redis_Rate_Limiter)
 
-[![One client, ten seconds between requests. Five HTTP 200s, a 429 at 50 seconds, then a 200 at the next minute boundary](assets/projects/redis.png)](https://github.com/hawike22405/Redis_Rate_Limiter/blob/main/tests/test_api.py)
+<p>
+<a href="https://github.com/hawike22405/Redis_Rate_Limiter/blob/main/tests/test_api.py">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/redis.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/redis.png">
+  <img width="100%" src="assets/projects/light/redis.png" alt="View the API tests · One client, ten seconds between requests. Five HTTP 200s, a 429 at 50 seconds, then a 200 at the next minute boundary">
+</picture>
+</a>
+</p>
 
 My FastAPI coursework limits each client to five requests per UTC minute. A Redis Lua script increments the counter and sets its expiry atomically. In the [test trace](docs/evidence.md#redis-rate-limiter), request six returned HTTP 429. Ten seconds later the next window opened.
 
