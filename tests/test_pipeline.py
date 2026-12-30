@@ -96,7 +96,8 @@ class Sources(unittest.TestCase):
                 "gh", 0, stdout=json.dumps({"data": self.response})
             ),
         ]
-        self.assertEqual(github.request("start", "end"), self.response)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(github.request("start", "end"), self.response)
         self.assertEqual(run.call_count, 3)
         self.assertEqual(sleep.call_args.args, (12,))
 
@@ -108,9 +109,14 @@ class Pipeline(unittest.TestCase):
         self.root = Path(tmp.name)
         shutil.copytree(ROOT / "data", self.root / "data")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
-        for name in ("hero", "artwork", "telemetry"):
+        for name in ("hero", "artwork", "telemetry", "directory"):
             shutil.copytree(ROOT / "assets" / name, self.root / "assets" / name)
         self.activity, self.source = build.load(self.root)
+        # The fixture represents a current count. A counter-only change on main
+        # must reach the live job, which refreshes the actual snapshot.
+        for entry in self.source.values():
+            entry["methodology"] = build.methodology()
+        (self.root / "data/source.json").write_text(json.dumps(self.source))
 
     def files(self):
         return {
@@ -174,6 +180,7 @@ class Pipeline(unittest.TestCase):
         with (
             patch("scripts.github.snapshot", return_value=self.activity),
             patch("scripts.artwork.avatar", side_effect=TimeoutError),
+            redirect_stdout(io.StringIO()),
             self.assertRaises(TimeoutError),
         ):
             build.build(live=True, root=self.root)
@@ -192,6 +199,14 @@ class Pipeline(unittest.TestCase):
         self.source[PROJECTS[0]]["code"] += 1
         with self.assertRaises(ValueError):
             build.check_data(self.activity, self.source)
+
+    def test_stale_mark_rejected(self):
+        mark = self.root / "assets/directory/dark/github.webp"
+        with Image.open(mark) as im:
+            im.putpixel((0, 0), (0, 0, 0))
+            im.save(mark, lossless=True)
+        with self.assertRaisesRegex(ValueError, "Stale directory"):
+            build.validate(self.root)
 
     def test_stale_chart_rejected(self):
         chart = self.root / "assets/telemetry/dark.png"

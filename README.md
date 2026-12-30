@@ -70,11 +70,24 @@ Our [team](docs/evidence.md#dockavach-v2) built a Next.js and Flask document scr
 
 My FastAPI coursework limits each client to five requests per UTC minute. A Redis Lua script increments the counter and sets its expiry atomically. In the [test trace](docs/evidence.md#redis-rate-limiter), request six returned HTTP 429. Ten seconds later the next window opened.
 
-## Tools I use
+## Technology in my projects
 
-- **Systems** · Rust, Python, Bash and CUDA experiments
-- **Desktop** · Hyprland, Quickshell, QML and GLSL
-- **Applications** · TypeScript, Next.js, Flask, FastAPI, Redis and MongoDB
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/pairs.webp"><img width="100%" src="assets/directory/light/pairs.webp" alt="In project order · Rust with BLAKE3, Linux with Quickshell, React with Next.js, Python with FastAPI"></picture></p>
+
+- **Desktop** · Linux, Hyprland, Wayland, Quickshell, QML, GLSL, Lua
+- **Image processing** · Rust, BLAKE3, CUDA experiments, NumPy, Pillow, OpenCV, PaddleOCR
+- **Web** · TypeScript, JavaScript, React, Next.js, Tailwind CSS, Three.js, Vite
+- **APIs and storage** · Python, FastAPI, Flask, Node.js, Express, Socket.IO, Redis, MongoDB
+- **Automation** · Bash and shell scripting, PowerShell, systemd, Git, GitHub, GitHub Actions, Docker, npm
+
+### Coursework and tools I’ve explored
+
+- **Languages and data** · C, C++, Java, HTML5, CSS3, MySQL, PostgreSQL, LaTeX
+- **Simulation** · Cisco Packet Tracer, SIM8085, VHDL simulation
+- **Linux setups** · CachyOS, Ryoku Linux, Arch Linux, Linux Mint, Kali Linux, Omarchy, KDE Plasma, GNOME
+- **Environments** · Windows, macOS, VS Code, Windows Terminal, Zsh, TTY
+- **Platforms** · Vercel, Railway
+- **Design** · Adobe Photoshop, Blender, Figma, Canva
 
 ## Open source
 
@@ -89,14 +102,26 @@ My FastAPI coursework limits each client to five requests per UTC minute. A Redi
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry/dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/telemetry/light.png">
-  <img width="100%" src="assets/telemetry/dark.png" alt="595 GitHub contributions on 46 active days. The busiest week had 137 contributions.">
+  <img width="100%" src="assets/telemetry/dark.png" alt="600 GitHub contributions on 47 active days. The busiest week had 102 contributions.">
 </picture>
 </p>
 
-**30 Jun 2026 – 28 Dec 2026** · One dot per contribution, grouped by [week](data/weeks.csv) using GitHub’s GraphQL calendar.
+**1 Jul 2026 – 29 Dec 2026** · One dot per contribution, grouped by [week](data/weeks.csv) using GitHub’s GraphQL calendar.
 
 [12 public repositories](https://github.com/hawike22405?tab=repositories) with 20 stars, excluding forks and archives. The four featured projects contain [9,856 source lines](data/source.json), including tests, tools and collaborators’ code. [Counting rules](docs/maintenance.md#measurements)
 
 ## Contact
 
-[Email](mailto:gamesrfun22405@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sayan-pal-446b9a238/) · [GitHub](https://github.com/hawike22405)
+<p><a href="mailto:gamesrfun22405@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/envelope.webp"><img width="33%" src="assets/directory/light/envelope.webp" alt="Email"></picture></a><a href="https://www.linkedin.com/in/sayan-pal-446b9a238/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/linkedin.webp"><img width="33%" src="assets/directory/light/linkedin.webp" alt="LinkedIn"></picture></a><a href="https://github.com/hawike22405"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/github.webp"><img width="33%" src="assets/directory/light/github.webp" alt="GitHub"></picture></a><a href="https://www.instagram.com/hawike22405/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/instagram.webp"><img width="33%" src="assets/directory/light/instagram.webp" alt="Instagram"></picture></a><a href="https://x.com/Sayanpal22405"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/x-twitter.webp"><img width="33%" src="assets/directory/light/x-twitter.webp" alt="X (Twitter)"></picture></a><a href="https://www.reddit.com/user/Tipsy_spirit_5002/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/reddit.webp"><img width="33%" src="assets/directory/light/reddit.webp" alt="Reddit"></picture></a></p>
+
+<details>
+<summary>Addresses and handles</summary>
+
+- [Email](mailto:gamesrfun22405@gmail.com) · `gamesrfun22405@gmail.com`
+- [LinkedIn](https://www.linkedin.com/in/sayan-pal-446b9a238/) · `sayan-pal-446b9a238`
+- [GitHub](https://github.com/hawike22405) · `hawike22405`
+- [Instagram](https://www.instagram.com/hawike22405/) · `hawike22405`
+- [X (Twitter)](https://x.com/Sayanpal22405) · `Sayanpal22405`
+- [Reddit](https://www.reddit.com/user/Tipsy_spirit_5002/) · `Tipsy_spirit_5002`
+
+</details>

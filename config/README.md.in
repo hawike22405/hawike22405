@@ -70,11 +70,15 @@ Our [team](docs/evidence.md#dockavach-v2) built a Next.js and Flask document scr
 
 My FastAPI coursework limits each client to five requests per UTC minute. A Redis Lua script increments the counter and sets its expiry atomically. In the [test trace](docs/evidence.md#redis-rate-limiter), request six returned HTTP 429. Ten seconds later the next window opened.
 
-## Tools I use
+## Technology in my projects
 
-- **Systems** · Rust, Python, Bash and CUDA experiments
-- **Desktop** · Hyprland, Quickshell, QML and GLSL
-- **Applications** · TypeScript, Next.js, Flask, FastAPI, Redis and MongoDB
+{technology}
+
+{projects}
+
+### Coursework and tools I’ve explored
+
+{exploration}
 
 ## Open source
 
@@ -96,4 +100,4 @@ My FastAPI coursework limits each client to five requests per UTC minute. A Redi
 
 ## Contact
 
-[Email](mailto:{email}) · [LinkedIn]({linkedin}) · [GitHub](https://github.com/{login})
+{links}

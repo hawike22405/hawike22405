@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from . import artwork, github, telemetry
+from . import artwork, directory, github, telemetry
 from .count_loc import count_projects, methodology
 from .design import CONFIG, PROJECTS, ROOT, THEMES
 
@@ -76,17 +76,24 @@ def inspect(path, size=None):
 def validate(root):
     activity, source = load(root)
     check_data(activity, source)
+    directory.validate_config()
     text = (root / "README.md").read_text()
     if text != telemetry.readme(activity, source) or (
         root / "data/weeks.csv"
     ).read_text() != telemetry.table(activity):
         raise ValueError("Stale README or calendar")
-    if text.count("<picture>") != 2 + len(EXHIBITS) or re.search(
-        r'<(?:script|style|iframe)|!\[\]|<img(?![^>]*alt="[^"]+")', text
-    ):
+    if text.count("<picture>") != 3 + len(EXHIBITS) + len(
+        directory.CONTACTS
+    ) or re.search(r'<(?:script|style|iframe)|!\[\]|<img(?![^>]*alt="[^"]+")', text):
         raise ValueError("Invalid markup")
     size = CONFIG["artwork"]["grid"] * CONFIG["artwork"]["pitch"]
     for mode, theme in THEMES.items():
+        for filename, image in directory.images(theme):
+            path = root / "assets/directory" / mode / filename
+            inspect(path, image.size)
+            with Image.open(path) as saved:
+                if saved.tobytes() != image.tobytes():
+                    raise ValueError(f"Stale directory image {path.name}")
         for filename, dimensions in EXHIBITS.items():
             project = f"assets/projects/{mode}/{filename}"
             if f'srcset="{project}"' not in text:
@@ -140,6 +147,10 @@ def build(*, live=False, dry_run=False, recount=False, root=ROOT):
         (stage / "data/weeks.csv").write_text(telemetry.table(activity))
         (stage / "assets/telemetry").mkdir()
         for mode, theme in THEMES.items():
+            folder = stage / "assets/directory" / mode
+            folder.mkdir(parents=True)
+            for filename, image in directory.images(theme):
+                image.save(folder / filename, lossless=True, method=6)
             telemetry.timeline(activity, theme).save(
                 stage / f"assets/telemetry/{mode}.png", optimize=True
             )

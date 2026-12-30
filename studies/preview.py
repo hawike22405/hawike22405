@@ -7,6 +7,7 @@
 import json
 import re
 import subprocess
+import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import urlopen
@@ -14,6 +15,8 @@ from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+INDEX = tomllib.loads((ROOT / "config/directory.toml").read_text())
+CONTACTS = INDEX["professional"] | INDEX["social"]
 OUT = ROOT / ".preview"
 PROFILE = "https://github.com/hawike22405"
 WIDTHS = (800, 760, 600, 390, 320)
@@ -72,24 +75,65 @@ def render(browser, html, theme):
         stats = page.locator("article").evaluate("""a => ({
            width: a.clientWidth, height: a.offsetHeight,
            excess: a.scrollWidth-a.clientWidth,
-           images: [...a.querySelectorAll('img')].map(i=>i.currentSrc.split('/').at(-1)),
+           images: [...a.querySelectorAll('img')].map(i=>i.currentSrc.split('/assets/').at(-1)),
+           contacts: [...a.querySelectorAll('a picture img[width="33%"]')].map(i=>[
+               i.alt, i.closest('a').getAttribute('href'), i.y, i.height]),
+           guide: a.querySelector('a[href="docs/artwork.md"]')?.innerText,
+           inventory: a.innerText,
            missingAlt: [...a.querySelectorAll('img')].some(i=>!i.alt.trim()),
            clipped: [...a.querySelectorAll('img, p, pre, table')].some(i=>i.getBoundingClientRect().right>a.getBoundingClientRect().right+1),
            background: getComputedStyle(document.body).backgroundColor
         })""")
+        inventory = stats.pop("inventory")
+        contacts = stats.pop("contacts")
         if (
             stats["width"] != width
             or stats["excess"]
             or stats["missingAlt"]
             or stats["clipped"]
-            or len(stats["images"]) != 6
+            or not stats["guide"]
+            or any(
+                name not in inventory
+                for group in ("projects", "exploration")
+                for row in INDEX[group].values()
+                for name in row
+            )
         ):
             raise ValueError(stats)
-        if (
-            stats["images"][0] != f"{theme}.webp"
-            or stats["images"][-1] != f"{theme}.png"
-        ):
+        expected = [
+            f"hero/{theme}.webp",
+            *(
+                f"projects/{theme}/{file}"
+                for file in (
+                    "lorenz.webp",
+                    "panorama.webp",
+                    "dockavach.webp",
+                    "redis.png",
+                )
+            ),
+            f"directory/{theme}/pairs.webp",
+            f"telemetry/{theme}.png",
+            *(f"directory/{theme}/{link['mark']}.webp" for link in CONTACTS.values()),
+        ]
+        if stats.pop("images") != expected:
             raise ValueError("Theme selection failed")
+        if (
+            [c[:2] for c in contacts]
+            != [[title, entry["url"]] for title, entry in CONTACTS.items()]
+            or any(c[3] < 24 for c in contacts)
+            or len({c[2] for c in contacts}) != (len(contacts) + 2) // 3
+        ):
+            raise ValueError(contacts)
+        fallback = page.locator("article details")
+        fallback.locator("summary").click()
+        if fallback.locator("a").evaluate_all(
+            "nodes => nodes.map(n => n.getAttribute('href'))"
+        ) != [item["url"] for item in CONTACTS.values()] or page.locator(
+            "article"
+        ).evaluate("el => el.scrollWidth > el.clientWidth"):
+            raise ValueError("Text directory failed")
+        fallback.locator("summary").click()
+        page.evaluate("window.scrollTo(0, 0)")
         print(theme, stats)
         page.screenshot(path=OUT / f"{theme}-{width}.png", full_page=True)
     page.close()

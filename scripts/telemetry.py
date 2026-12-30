@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 from PIL import Image, ImageDraw
 
+from . import directory
 from .design import IDENTITY, PROJECTS, ROOT, font
 from .github import PRS, WEEKS, upstream_url
 
@@ -83,6 +84,10 @@ def readme(activity, source):
         panorama=panorama,
         ocr=ocr,
         redis=redis,
+        technology=directory.technology(),
+        projects=directory.inventory("projects"),
+        exploration=directory.inventory("exploration"),
+        links=directory.links(),
         upstream="\n".join(items),
         repos=len(repos),
         stars=sum(repos.values()),

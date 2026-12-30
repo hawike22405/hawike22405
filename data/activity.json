@@ -1,6 +1,6 @@
 {
-  "active_days": 46,
-  "end": "2026-12-28",
+  "active_days": 47,
+  "end": "2026-12-29",
   "pull_requests": {
     "https://github.com/Ryoku-dev/ryofiles/pull/1": "CLOSED",
     "https://github.com/Ryoku-dev/ryoku/pull/1344": "OPEN",
@@ -21,7 +21,7 @@
     "hawike22405/sysops": 2,
     "hawike22405/zen-orbit-wheel": 1
   },
-  "start": "2026-06-30",
+  "start": "2026-07-01",
   "weekly": [
     0,
     0,
@@ -29,25 +29,25 @@
     0,
     0,
     4,
-    20,
-    124,
-    0,
-    137,
-    48,
-    13,
-    2,
+    42,
+    102,
+    56,
+    81,
+    52,
+    10,
+    1,
     0,
     22,
     10,
-    0,
     2,
-    61,
-    22,
-    61,
-    13,
+    0,
+    80,
+    3,
+    71,
+    3,
     0,
     0,
     4,
-    52
+    57
   ]
 }
