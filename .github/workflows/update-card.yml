@@ -70,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- README.md assets/hero assets/artwork assets/telemetry assets/directory data/activity.json data/source.json data/weeks.csv
+          git add -- README.md assets/hero assets/artwork assets/telemetry assets/directory data/activity.json data/source.json data/weeks.csv data/days.csv
           if git diff --cached --quiet; then
             echo "No profile changes."
             exit 0

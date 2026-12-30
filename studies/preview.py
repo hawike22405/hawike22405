@@ -86,6 +86,15 @@ def render(browser, html, theme):
            background: getComputedStyle(document.body).backgroundColor
         })""")
         inventory = stats.pop("inventory")
+        groups = page.locator("article details")
+        for group in (groups.nth(0), groups.nth(1)):
+            group.locator("summary").click()
+            inventory += group.inner_text()
+            if page.locator("article").evaluate(
+                "el => el.scrollWidth > el.clientWidth"
+            ):
+                raise ValueError("Inventory overflows")
+            group.locator("summary").click()
         contacts = stats.pop("contacts")
         if (
             stats["width"] != width
@@ -114,7 +123,11 @@ def render(browser, html, theme):
                 )
             ),
             f"directory/{theme}/pairs.webp",
-            f"telemetry/{theme}.png",
+            *(
+                f"directory/{theme}/{group}{'-compact' if width + 48 <= 640 else ''}.webp"
+                for group in ("projects", "exploration")
+            ),
+            f"telemetry/{theme}.webp",
             *(f"directory/{theme}/{link['mark']}.webp" for link in CONTACTS.values()),
         ]
         if stats.pop("images") != expected:
@@ -126,7 +139,7 @@ def render(browser, html, theme):
             or len({c[2] for c in contacts}) != (len(contacts) + 2) // 3
         ):
             raise ValueError(contacts)
-        fallback = page.locator("article details")
+        fallback = groups.last
         fallback.locator("summary").click()
         if fallback.locator("a").evaluate_all(
             "nodes => nodes.map(n => n.getAttribute('href'))"

@@ -88,13 +88,19 @@ My FastAPI coursework limits each client to five requests per UTC minute. A Redi
 
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry/dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/telemetry/light.png">
-  <img width="100%" src="assets/telemetry/light.png" alt="{total} GitHub contributions on {days} active days. The busiest week had {peak} contributions.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry/dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/telemetry/light.webp">
+  <img width="100%" src="assets/telemetry/light.webp" alt="Isometric calendar of {total} GitHub contributions on {days} active days. The busiest day had {peak} contributions.">
 </picture>
 </p>
 
-**{start} – {end}** · One dot per contribution, grouped by [week](data/weeks.csv) using GitHub’s GraphQL calendar.
+**{start} – {end}** · {total} contributions on {days} days · Daily peak **{peak}**
+
+Each tile is a day. Building height follows the square root of the contribution count. Color shows the [leading repository language](docs/maintenance.md#contribution-city) by commit count. Gray covers ties and unclassified days.
+
+**Consecutive active days** · At period end **{streak}** · Longest run **{longest}**
+
+[Daily counts and languages](data/days.csv) · [Weekly totals](data/weeks.csv)
 
 [{repos} public repositories](https://github.com/{login}?tab=repositories) with {stars} stars, excluding forks and archives. The four featured projects contain [{loc} source lines](data/source.json), including tests, tools and collaborators’ code. [Counting rules](docs/maintenance.md#measurements)
 

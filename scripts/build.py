@@ -1,20 +1,19 @@
 """Generate into staging. Only publish a complete, validated set."""
 
 import argparse
+import io
 import json
 import re
 import shutil
-from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from . import artwork, directory, github, telemetry
+from . import artwork, directory, github, skyline, telemetry
 from .count_loc import count_projects, methodology
 from .design import CONFIG, PROJECTS, ROOT, THEMES
 
-WEEKS = CONFIG["metrics"]["weeks"]
 EXHIBITS = {
     "lorenz.webp": (1373, 397),
     "panorama.webp": (1568, 592),
@@ -31,17 +30,7 @@ def load(root):
 
 
 def check_data(activity, source):
-    weeks = activity["weekly"]
-    if (
-        len(weeks) != WEEKS
-        or any(type(x) is not int or x < 0 for x in weeks)
-        or not sum(x > 0 for x in weeks)
-        <= activity["active_days"]
-        <= sum(min(x, 7) for x in weeks)
-        or date.fromisoformat(activity["end"]) - date.fromisoformat(activity["start"])
-        != timedelta(days=WEEKS * 7 - 1)
-    ):
-        raise ValueError("Invalid activity period")
+    telemetry.counts(activity)
     if set(source) != set(PROJECTS) or not set(source).issubset(
         activity["repositories"]
     ):
@@ -52,6 +41,7 @@ def check_data(activity, source):
         if (
             not re.fullmatch("[a-f0-9]{40}", metrics["sha"])
             or metrics.get("methodology") != fingerprint
+            or type(metrics["code"]) is not int
             or metrics["code"] != sum(counts)
             or not metrics["code"]
             or any(type(x) is not int or x < 0 for x in counts)
@@ -73,23 +63,34 @@ def inspect(path, size=None):
             raise ValueError(f"Invalid image {path.name}")
 
 
+def city_bytes(activity, theme):
+    buffer = io.BytesIO()
+    skyline.render(activity, theme).save(buffer, "WEBP", quality=84, method=6)
+    return buffer.getvalue()
+
+
 def validate(root):
     activity, source = load(root)
     check_data(activity, source)
     directory.validate_config()
     text = (root / "README.md").read_text()
-    if text != telemetry.readme(activity, source) or (
-        root / "data/weeks.csv"
-    ).read_text() != telemetry.table(activity):
+    if (
+        text != telemetry.readme(activity, source)
+        or (root / "data/weeks.csv").read_text() != telemetry.table(activity)
+        or (root / "data/days.csv").read_text() != telemetry.daily_table(activity)
+    ):
         raise ValueError("Stale README or calendar")
-    if text.count("<picture>") != 3 + len(EXHIBITS) + len(
-        directory.CONTACTS
-    ) or re.search(r'<(?:script|style|iframe)|!\[\]|<img(?![^>]*alt="[^"]+")', text):
+    expected_pictures = 5 + len(EXHIBITS) + len(directory.CONTACTS)
+    if text.count("<picture>") != expected_pictures or re.search(
+        r'<(?:script|style|iframe)|!\[\]|<img(?![^>]*alt="[^"]+")', text
+    ):
         raise ValueError("Invalid markup")
     size = CONFIG["artwork"]["grid"] * CONFIG["artwork"]["pitch"]
     for mode, theme in THEMES.items():
         for filename, image in directory.images(theme):
             path = root / "assets/directory" / mode / filename
+            if f"assets/directory/{mode}/{filename}" not in text:
+                raise ValueError(f"Missing directory image {filename}")
             inspect(path, image.size)
             with Image.open(path) as saved:
                 if saved.tobytes() != image.tobytes():
@@ -101,14 +102,12 @@ def validate(root):
             inspect(ROOT / project, dimensions)
         inspect(root / f"assets/artwork/{mode}.webp", (size, size))
         inspect(root / f"assets/hero/{mode}.webp", (2160, 810))
-        path = root / f"assets/telemetry/{mode}.png"
-        expected = telemetry.timeline(activity, theme)
-        inspect(path, expected.size)
-        with Image.open(path) as chart:
-            if chart.tobytes() != expected.tobytes():
-                raise ValueError("Chart differs from calendar")
+        path = root / f"assets/telemetry/{mode}.webp"
+        inspect(path)
+        if path.read_bytes() != city_bytes(activity, theme):
+            raise ValueError("Chart differs from calendar")
         if (
-            f'srcset="assets/telemetry/{mode}.png"' not in text
+            f'srcset="assets/telemetry/{mode}.webp"' not in text
             or f'srcset="assets/hero/{mode}.webp"' not in text
         ):
             raise ValueError("Missing theme")
@@ -145,14 +144,15 @@ def build(*, live=False, dry_run=False, recount=False, root=ROOT):
                 json.dumps(values, indent=2, sort_keys=True) + "\n"
             )
         (stage / "data/weeks.csv").write_text(telemetry.table(activity))
+        (stage / "data/days.csv").write_text(telemetry.daily_table(activity))
         (stage / "assets/telemetry").mkdir()
         for mode, theme in THEMES.items():
             folder = stage / "assets/directory" / mode
             folder.mkdir(parents=True)
             for filename, image in directory.images(theme):
-                image.save(folder / filename, lossless=True, method=6)
-            telemetry.timeline(activity, theme).save(
-                stage / f"assets/telemetry/{mode}.png", optimize=True
+                image.save(folder / filename, lossless=True, method=4)
+            (stage / f"assets/telemetry/{mode}.webp").write_bytes(
+                city_bytes(activity, theme)
             )
         (stage / "README.md").write_text(telemetry.readme(activity, source))
         validate(stage)

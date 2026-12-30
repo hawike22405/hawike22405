@@ -2,7 +2,7 @@
 
 [Dark field at 1,728 px](../assets/artwork/dark.webp) · [Light field at 1,728 px](../assets/artwork/light.webp) · [Generator](../scripts/artwork.py)
 
-The H in HAWIKE is drawn from two columns of paired lights and a double crossbar. Those same softly squared apertures appear in the avatar. The grid returns in the activity chart, where every illuminated point counts a contribution.
+The H in HAWIKE is drawn from two columns of paired lights and a double crossbar. Those same softly squared apertures appear in the avatar. The city repeats the grid in its masonry and windows. Each building represents one active day. Its height encodes contributions.
 
 ## Three directions
 

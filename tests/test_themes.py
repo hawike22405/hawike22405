@@ -3,7 +3,7 @@ import unittest
 
 from PIL import Image, ImageColor
 
-from scripts import build, telemetry
+from scripts import build, skyline
 from scripts.design import ROOT, THEMES
 from studies.plates import timeline
 
@@ -21,11 +21,9 @@ class Themes(unittest.TestCase):
     def test_calendar_baseline_and_text_contrast(self):
         activity, _ = build.load(ROOT)
         for mode, theme in THEMES.items():
-            chart = telemetry.timeline(activity, theme)
-            paper = chart.getpixel((0, 0))
-            rule = chart.getpixel((65, chart.height - 49))
-            self.assertEqual(paper, ImageColor.getrgb(theme["paper"]))
-            self.assertEqual(rule, ImageColor.getrgb(theme["rule"]))
+            chart = skyline.render(activity, theme)
+            self.assertEqual(chart.getpixel((0, 0)), ImageColor.getrgb(theme["paper"]))
+            self.assertIn(ImageColor.getrgb(theme["rule"]), chart.get_flattened_data())
             for name in ("rule", "type", "accent", "secondary", "invertocat"):
                 with self.subTest(mode=mode, ink=name):
                     low, high = sorted(

@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from scripts import build, github, telemetry
+from scripts import build, github, skyline, telemetry
 from scripts.design import IDENTITY, PROJECTS, ROOT, THEMES
 
 
@@ -39,6 +39,9 @@ class Sources(unittest.TestCase):
         )
         self.collection = {
             "restrictedContributionsCount": 0,
+            "totalCommitContributions": 0,
+            "totalRepositoriesWithContributedCommits": 0,
+            "commitContributionsByRepository": [],
             "contributionCalendar": {
                 "totalContributions": len(self.days),
                 "weeks": [{"contributionDays": self.days}],
@@ -197,6 +200,12 @@ class Pipeline(unittest.TestCase):
             build.build(root=self.root)
         self.assertEqual(before, self.files())
 
+    def test_fractional_type_rejected_even_for_whole_numbers(self):
+        entry = self.source[PROJECTS[0]]
+        entry["code"] = float(entry["code"])
+        with self.assertRaisesRegex(ValueError, "Incomplete source"):
+            build.check_data(self.activity, self.source)
+
     def test_wrong_totals_rejected(self):
         self.source[PROJECTS[0]]["code"] += 1
         with self.assertRaises(ValueError):
@@ -211,7 +220,7 @@ class Pipeline(unittest.TestCase):
             build.validate(self.root)
 
     def test_stale_chart_rejected(self):
-        chart = self.root / "assets/telemetry/dark.png"
+        chart = self.root / "assets/telemetry/dark.webp"
         with Image.open(chart) as im:
             im.putpixel((0, 0), (0, 0, 0))
             im.save(chart)
@@ -219,9 +228,28 @@ class Pipeline(unittest.TestCase):
             build.validate(self.root)
 
     def test_empty_week_is_empty(self):
-        data = dict(self.activity, weekly=[0] * github.WEEKS, active_days=0)
-        image = telemetry.timeline(data, THEMES["dark"])
-        self.assertEqual(
-            len(image.crop((0, 150, image.width, image.height - 60)).getcolors()), 1
-        )
+        data = self.activity | {
+            "weekly": [0] * github.WEEKS,
+            "active_days": 0,
+            "daily": [
+                row | {"count": 0, "language": None} for row in self.activity["daily"]
+            ],
+        }
+        with patch("scripts.skyline.tower") as draw:
+            skyline.render(data, THEMES["dark"])
+        draw.assert_not_called()
         self.assertEqual(len(telemetry.table(data).splitlines()), github.WEEKS + 1)
+        self.assertEqual(
+            len(telemetry.daily_table(data).splitlines()), github.WEEKS * 7 + 1
+        )
+
+    def test_calendar_failure_retains_output(self):
+        before = self.files()
+        with (
+            patch(
+                "scripts.github.snapshot", side_effect=ValueError("Incomplete calendar")
+            ),
+            self.assertRaisesRegex(ValueError, "Incomplete calendar"),
+        ):
+            build.build(live=True, root=self.root)
+        self.assertEqual(before, self.files())

@@ -74,13 +74,25 @@ My FastAPI coursework limits each client to five requests per UTC minute. A Redi
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/pairs.webp"><img width="100%" src="assets/directory/light/pairs.webp" alt="In project order · Rust with BLAKE3, Linux with Quickshell, React with Next.js, Python with FastAPI"></picture></p>
 
+<p><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/directory/dark/projects-compact.webp"><source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/directory/light/projects-compact.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/projects.webp"><img width="100%" src="assets/directory/light/projects.webp" alt="Desktop · Linux, Hyprland, Wayland, Quickshell, QML, GLSL, Lua. Image processing · Rust, BLAKE3, CUDA experiments, NumPy, Pillow, OpenCV, PaddleOCR. Web · TypeScript, JavaScript, React, Next.js, Tailwind CSS, Three.js, Vite. APIs and storage · Python, FastAPI, Flask, Node.js, Express, Socket.IO, Redis, MongoDB. Automation · Bash and shell scripting, PowerShell, systemd, Git, GitHub, GitHub Actions, Docker, npm"></picture></p>
+
+<details>
+<summary>Project technologies as text</summary>
+
 - **Desktop** · Linux, Hyprland, Wayland, Quickshell, QML, GLSL, Lua
 - **Image processing** · Rust, BLAKE3, CUDA experiments, NumPy, Pillow, OpenCV, PaddleOCR
 - **Web** · TypeScript, JavaScript, React, Next.js, Tailwind CSS, Three.js, Vite
 - **APIs and storage** · Python, FastAPI, Flask, Node.js, Express, Socket.IO, Redis, MongoDB
 - **Automation** · Bash and shell scripting, PowerShell, systemd, Git, GitHub, GitHub Actions, Docker, npm
 
+</details>
+
 ### Coursework and tools I’ve explored
+
+<p><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/directory/dark/exploration-compact.webp"><source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/directory/light/exploration-compact.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/directory/dark/exploration.webp"><img width="100%" src="assets/directory/light/exploration.webp" alt="Languages and data · C, C++, Java, HTML5, CSS3, MySQL, PostgreSQL, LaTeX. Simulation · Cisco Packet Tracer, SIM8085, VHDL simulation. Linux setups · CachyOS, Ryoku Linux, Arch Linux, Linux Mint, Kali Linux, Omarchy, KDE Plasma, GNOME. Environments · Windows, macOS, VS Code, Windows Terminal, Zsh, TTY. Platforms · Vercel, Railway. Design · Adobe Photoshop, Blender, Figma, Canva"></picture></p>
+
+<details>
+<summary>Coursework and tools as text</summary>
 
 - **Languages and data** · C, C++, Java, HTML5, CSS3, MySQL, PostgreSQL, LaTeX
 - **Simulation** · Cisco Packet Tracer, SIM8085, VHDL simulation
@@ -89,10 +101,12 @@ My FastAPI coursework limits each client to five requests per UTC minute. A Redi
 - **Platforms** · Vercel, Railway
 - **Design** · Adobe Photoshop, Blender, Figma, Canva
 
+</details>
+
 ## Open source
 
 - **Merged** · [ryostore #287](https://github.com/Ryoku-dev/ryostore/pull/287) — Made the Shima Wi-Fi list scroll past the first eight networks.
-- **Open** · [ryoku #1344](https://github.com/Ryoku-dev/ryoku/pull/1344) — Added an opt-in audio setting for custom shell reload videos.
+- **Merged** · [ryoku #1344](https://github.com/Ryoku-dev/ryoku/pull/1344) — Added an opt-in audio setting for custom shell reload videos.
 - **Merged** · [Competitive Programming #9](https://github.com/ankan-web/Competitive_Programming/pull/9) — Repaired pull request validation and retry handling for a course repository.
 - **Closed without merge** · [ryofiles #1](https://github.com/Ryoku-dev/ryofiles/pull/1) — Proposed reading localized folder names from XDG. The maintainer [confirmed an independent fix](https://github.com/Ryoku-dev/ryofiles/pull/1#issuecomment-8161221204).
 
@@ -100,13 +114,19 @@ My FastAPI coursework limits each client to five requests per UTC minute. A Redi
 
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry/dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/telemetry/light.png">
-  <img width="100%" src="assets/telemetry/light.png" alt="600 GitHub contributions on 47 active days. The busiest week had 102 contributions.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry/dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/telemetry/light.webp">
+  <img width="100%" src="assets/telemetry/light.webp" alt="Isometric calendar of 600 GitHub contributions on 47 active days. The busiest day had 56 contributions.">
 </picture>
 </p>
 
-**1 Jul 2026 – 29 Dec 2026** · One dot per contribution, grouped by [week](data/weeks.csv) using GitHub’s GraphQL calendar.
+**1 Jul 2026 – 29 Dec 2026** · 600 contributions on 47 days · Daily peak **56**
+
+Each tile is a day. Building height follows the square root of the contribution count. Color shows the [leading repository language](docs/maintenance.md#contribution-city) by commit count. Gray covers ties and unclassified days.
+
+**Consecutive active days** · At period end **4** · Longest run **8**
+
+[Daily counts and languages](data/days.csv) · [Weekly totals](data/weeks.csv)
 
 [12 public repositories](https://github.com/hawike22405?tab=repositories) with 20 stars, excluding forks and archives. The four featured projects contain [9,856 source lines](data/source.json), including tests, tools and collaborators’ code. [Counting rules](docs/maintenance.md#measurements)
 
