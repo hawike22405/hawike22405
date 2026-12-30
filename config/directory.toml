@@ -1,0 +1,33 @@
+# Left to right, the same order as the four exhibits.
+pairs = [
+  { mark = "rust", name = "Rust", with = "BLAKE3" },
+  { mark = "linux", name = "Linux", with = "Quickshell" },
+  { mark = "react", name = "React", with = "Next.js" },
+  { mark = "python", name = "Python", with = "FastAPI" },
+]
+
+# These groups remain searchable and readable without images.
+[projects]
+"Desktop" = ["Linux", "Hyprland", "Wayland", "Quickshell", "QML", "GLSL", "Lua"]
+"Image processing" = ["Rust", "BLAKE3", "CUDA experiments", "NumPy", "Pillow", "OpenCV", "PaddleOCR"]
+"Web" = ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Three.js", "Vite"]
+"APIs and storage" = ["Python", "FastAPI", "Flask", "Node.js", "Express", "Socket.IO", "Redis", "MongoDB"]
+"Automation" = ["Bash and shell scripting", "PowerShell", "systemd", "Git", "GitHub", "GitHub Actions", "Docker", "npm"]
+
+[exploration]
+"Languages and data" = ["C", "C++", "Java", "HTML5", "CSS3", "MySQL", "PostgreSQL", "LaTeX"]
+"Simulation" = ["Cisco Packet Tracer", "SIM8085", "VHDL simulation"]
+"Linux setups" = ["CachyOS", "Ryoku Linux", "Arch Linux", "Linux Mint", "Kali Linux", "Omarchy", "KDE Plasma", "GNOME"]
+"Environments" = ["Windows", "macOS", "VS Code", "Windows Terminal", "Zsh", "TTY"]
+"Platforms" = ["Vercel", "Railway"]
+"Design" = ["Adobe Photoshop", "Blender", "Figma", "Canva"]
+
+[professional]
+Email = { mark = "envelope", url = "mailto:gamesrfun22405@gmail.com" }
+LinkedIn = { mark = "linkedin", url = "https://www.linkedin.com/in/sayan-pal-446b9a238/" }
+GitHub = { mark = "github", url = "https://github.com/hawike22405" }
+
+[social]
+Instagram = { mark = "instagram", url = "https://www.instagram.com/hawike22405/" }
+"X (Twitter)" = { mark = "x-twitter", url = "https://x.com/Sayanpal22405" }
+Reddit = { mark = "reddit", url = "https://www.reddit.com/user/Tipsy_spirit_5002/" }

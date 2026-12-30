@@ -1,0 +1,965 @@
+{
+  "active_days": 47,
+  "daily": [
+    {
+      "count": 0,
+      "date": "2026-07-01",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-02",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-03",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-04",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-05",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-06",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-07",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-08",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-09",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-10",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-11",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-12",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-13",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-14",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-15",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-16",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-17",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-18",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-19",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-20",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-21",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-22",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-23",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-24",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-25",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-26",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-27",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-28",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-29",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-30",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-07-31",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-01",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-02",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-03",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-04",
+      "language": null
+    },
+    {
+      "count": 2,
+      "date": "2026-08-05",
+      "language": "TypeScript"
+    },
+    {
+      "count": 1,
+      "date": "2026-08-06",
+      "language": "TypeScript"
+    },
+    {
+      "count": 1,
+      "date": "2026-08-07",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-08",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-09",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-10",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-11",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-12",
+      "language": null
+    },
+    {
+      "count": 6,
+      "date": "2026-08-13",
+      "language": null
+    },
+    {
+      "count": 1,
+      "date": "2026-08-14",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-08-15",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-16",
+      "language": null
+    },
+    {
+      "count": 13,
+      "date": "2026-08-17",
+      "language": "Python"
+    },
+    {
+      "count": 22,
+      "date": "2026-08-18",
+      "language": "Python"
+    },
+    {
+      "count": 23,
+      "date": "2026-08-19",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-08-20",
+      "language": null
+    },
+    {
+      "count": 47,
+      "date": "2026-08-21",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-08-22",
+      "language": null
+    },
+    {
+      "count": 2,
+      "date": "2026-08-23",
+      "language": "Python"
+    },
+    {
+      "count": 30,
+      "date": "2026-08-24",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-08-25",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-26",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-27",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-28",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-29",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-30",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-08-31",
+      "language": null
+    },
+    {
+      "count": 56,
+      "date": "2026-09-01",
+      "language": "TypeScript"
+    },
+    {
+      "count": 10,
+      "date": "2026-09-02",
+      "language": "TypeScript"
+    },
+    {
+      "count": 0,
+      "date": "2026-09-03",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-04",
+      "language": null
+    },
+    {
+      "count": 32,
+      "date": "2026-09-05",
+      "language": "TypeScript"
+    },
+    {
+      "count": 4,
+      "date": "2026-09-06",
+      "language": "TypeScript"
+    },
+    {
+      "count": 35,
+      "date": "2026-09-07",
+      "language": "TypeScript"
+    },
+    {
+      "count": 0,
+      "date": "2026-09-08",
+      "language": null
+    },
+    {
+      "count": 15,
+      "date": "2026-09-09",
+      "language": "TypeScript"
+    },
+    {
+      "count": 4,
+      "date": "2026-09-10",
+      "language": "TypeScript"
+    },
+    {
+      "count": 18,
+      "date": "2026-09-11",
+      "language": "TypeScript"
+    },
+    {
+      "count": 3,
+      "date": "2026-09-12",
+      "language": "TypeScript"
+    },
+    {
+      "count": 0,
+      "date": "2026-09-13",
+      "language": null
+    },
+    {
+      "count": 8,
+      "date": "2026-09-14",
+      "language": "TypeScript"
+    },
+    {
+      "count": 4,
+      "date": "2026-09-15",
+      "language": "TypeScript"
+    },
+    {
+      "count": 7,
+      "date": "2026-09-16",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-09-17",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-18",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-19",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-20",
+      "language": null
+    },
+    {
+      "count": 2,
+      "date": "2026-09-21",
+      "language": null
+    },
+    {
+      "count": 1,
+      "date": "2026-09-22",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-23",
+      "language": null
+    },
+    {
+      "count": 1,
+      "date": "2026-09-24",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-09-25",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-26",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-27",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-28",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-29",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-09-30",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-01",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-02",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-03",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-04",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-05",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-06",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-07",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-08",
+      "language": null
+    },
+    {
+      "count": 22,
+      "date": "2026-10-09",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-10-10",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-11",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-12",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-13",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-14",
+      "language": null
+    },
+    {
+      "count": 10,
+      "date": "2026-10-15",
+      "language": "TypeScript"
+    },
+    {
+      "count": 0,
+      "date": "2026-10-16",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-17",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-18",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-19",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-20",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-21",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-22",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-23",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-24",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-25",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-26",
+      "language": null
+    },
+    {
+      "count": 2,
+      "date": "2026-10-27",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-28",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-29",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-30",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-10-31",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-01",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-02",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-03",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-04",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-05",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-06",
+      "language": null
+    },
+    {
+      "count": 15,
+      "date": "2026-11-07",
+      "language": "TypeScript"
+    },
+    {
+      "count": 0,
+      "date": "2026-11-08",
+      "language": null
+    },
+    {
+      "count": 46,
+      "date": "2026-11-09",
+      "language": "JavaScript"
+    },
+    {
+      "count": 19,
+      "date": "2026-11-10",
+      "language": "JavaScript"
+    },
+    {
+      "count": 2,
+      "date": "2026-11-11",
+      "language": "TypeScript"
+    },
+    {
+      "count": 1,
+      "date": "2026-11-12",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-13",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-14",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-15",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-16",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-17",
+      "language": null
+    },
+    {
+      "count": 21,
+      "date": "2026-11-18",
+      "language": "Python"
+    },
+    {
+      "count": 6,
+      "date": "2026-11-19",
+      "language": null
+    },
+    {
+      "count": 8,
+      "date": "2026-11-20",
+      "language": "Python"
+    },
+    {
+      "count": 13,
+      "date": "2026-11-21",
+      "language": "TypeScript"
+    },
+    {
+      "count": 11,
+      "date": "2026-11-22",
+      "language": "Python"
+    },
+    {
+      "count": 2,
+      "date": "2026-11-23",
+      "language": null
+    },
+    {
+      "count": 10,
+      "date": "2026-11-24",
+      "language": "JavaScript"
+    },
+    {
+      "count": 3,
+      "date": "2026-11-25",
+      "language": "JavaScript"
+    },
+    {
+      "count": 0,
+      "date": "2026-11-26",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-27",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-28",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-29",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-11-30",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-01",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-02",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-03",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-04",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-05",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-06",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-07",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-08",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-09",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-10",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-11",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-12",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-13",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-14",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-15",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-16",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-17",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-18",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-19",
+      "language": null
+    },
+    {
+      "count": 4,
+      "date": "2026-12-20",
+      "language": "Python"
+    },
+    {
+      "count": 0,
+      "date": "2026-12-21",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-22",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-23",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-24",
+      "language": null
+    },
+    {
+      "count": 0,
+      "date": "2026-12-25",
+      "language": null
+    },
+    {
+      "count": 19,
+      "date": "2026-12-26",
+      "language": "QML"
+    },
+    {
+      "count": 16,
+      "date": "2026-12-27",
+      "language": null
+    },
+    {
+      "count": 17,
+      "date": "2026-12-28",
+      "language": "Python"
+    },
+    {
+      "count": 5,
+      "date": "2026-12-29",
+      "language": "Python"
+    }
+  ],
+  "end": "2026-12-29",
+  "pull_requests": {
+    "https://github.com/Ryoku-dev/ryofiles/pull/1": "CLOSED",
+    "https://github.com/Ryoku-dev/ryoku/pull/1344": "MERGED",
+    "https://github.com/Ryoku-dev/ryostore/pull/287": "MERGED",
+    "https://github.com/ankan-web/Competitive_Programming/pull/9": "MERGED"
+  },
+  "repositories": {
+    "hawike22405/DocKavach": 2,
+    "hawike22405/DocKavach_v2": 2,
+    "hawike22405/Panaroma-Workspace-Switcher": 2,
+    "hawike22405/Pong-Game": 1,
+    "hawike22405/Redis_Rate_Limiter": 2,
+    "hawike22405/SP_Ryoku_Config": 1,
+    "hawike22405/hawike22405": 3,
+    "hawike22405/lorenz-blake3-cipher": 2,
+    "hawike22405/ridekolkata": 2,
+    "hawike22405/sentinel": 0,
+    "hawike22405/sysops": 2,
+    "hawike22405/zen-orbit-wheel": 1
+  },
+  "start": "2026-07-01",
+  "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    42,
+    102,
+    56,
+    81,
+    52,
+    10,
+    1,
+    0,
+    22,
+    10,
+    2,
+    0,
+    80,
+    3,
+    71,
+    3,
+    0,
+    0,
+    4,
+    57
+  ]
+}

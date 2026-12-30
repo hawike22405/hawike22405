@@ -1,0 +1,109 @@
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero/light.webp">
+  <img width="100%" src="assets/hero/light.webp" alt="{name} · {mark} · A full-color dot-matrix rendering of my GitHub avatar">
+</picture>
+</p>
+
+I’m a {subject} student at {school}. I build tools for the Linux desktop and use Rust and Python to study how images change during encryption and recovery. [How I made the dot portrait](docs/artwork.md)
+
+## Selected work
+
+### [Lorenz–BLAKE3 Image Cipher]({cipher})
+
+<p>
+<a href="{cipher}/tree/master/demo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/lorenz.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/lorenz.webp">
+  <img width="100%" src="assets/projects/light/lorenz.webp" alt="Open the recorded demo · The same tabby cat before encryption and after recovery, with the actual RGB ciphertext payload between them">
+</picture>
+</a>
+</p>
+
+Sanju Ghorai and I built a Rust research prototype that combines a fixed-point Lorenz map with keyed BLAKE3. In the [recorded run]({cipher}/releases/tag/demo-remaster-b3f3ae8), all **405,900 RGB bytes** came back unchanged.
+
+The [historical evaluation]({cipher}/blob/master/research/archive/coverage.csv) reports exact recovery for 10,476 images. In a separate [22-image pilot]({cipher}/blob/master/docs/hybrid-evaluation-progress.md), the optimized CPU run finished ahead of the CUDA-assisted run. Recovery tests don’t prove security. This unaudited prototype is for research only.
+
+### [Panorama Workspace Switcher]({panorama})
+
+<p>
+<a href="{panorama}/blob/main/src/panorama.frag">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/panorama.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/panorama.webp">
+  <img width="100%" src="assets/projects/light/panorama.webp" alt="Read the shader · Three Hyprland desktop captures projected around a cylinder by the Panorama fragment shader">
+</picture>
+</a>
+</p>
+
+A three-finger swipe previews adjacent Hyprland workspaces. My Python helper caches snapshots with grim. Quickshell tracks the gesture in QML while a [GLSL shader]({panorama}/blob/main/src/panorama.frag) bends the snapshots around a cylinder.
+
+I rendered the shader offscreen with [my Ryoku desktop captures](https://github.com/{login}/SP_Ryoku_Config/tree/main/demos).
+
+### [DocKavach v2]({ocr})
+
+<p>
+<a href="{ocr}/blob/peddle-ocr-working/services/ocr_service.py">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/dockavach.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/dockavach.webp">
+  <img width="100%" src="assets/projects/light/dockavach.webp" alt="Read the OCR pipeline · Synthetic type under uneven lighting, then the black and white output of the project’s OpenCV preprocessing function">
+</picture>
+</a>
+</p>
+
+Our [team](docs/evidence.md#dockavach-v2) built a Next.js and Flask document screening prototype. OpenCV cleans up the scan before PaddleOCR reads it. For passports, the [pipeline]({ocr}/blob/peddle-ocr-working/services/ocr_service.py) also reads the machine-readable zone separately. The example shows preprocessing on synthetic text.
+
+### [Redis Rate Limiter]({redis})
+
+<p>
+<a href="{redis}/blob/main/tests/test_api.py">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/redis.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects/light/redis.png">
+  <img width="100%" src="assets/projects/light/redis.png" alt="View the API tests · One client, ten seconds between requests. Five HTTP 200s, a 429 at 50 seconds, then a 200 at the next minute boundary">
+</picture>
+</a>
+</p>
+
+My FastAPI coursework limits each client to five requests per UTC minute. A Redis Lua script increments the counter and sets its expiry atomically. In the [test trace](docs/evidence.md#redis-rate-limiter), request six returned HTTP 429. Ten seconds later the next window opened.
+
+## Technology in my projects
+
+{technology}
+
+{projects}
+
+### Coursework and tools I’ve explored
+
+{exploration}
+
+## Open source
+
+{upstream}
+
+## GitHub activity
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry/dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/telemetry/light.webp">
+  <img width="100%" src="assets/telemetry/light.webp" alt="Isometric calendar of {total} GitHub contributions on {days} active days. The busiest day had {peak} contributions.">
+</picture>
+</p>
+
+**{start} – {end}** · {total} contributions on {days} days · Daily peak **{peak}**
+
+Each tile is a day. Building height follows the square root of the contribution count. Color shows the [leading repository language](docs/maintenance.md#contribution-city) by commit count. Gray covers ties and unclassified days.
+
+**Consecutive active days** · At period end **{streak}** · Longest run **{longest}**
+
+[Daily counts and languages](data/days.csv) · [Weekly totals](data/weeks.csv)
+
+[{repos} public repositories](https://github.com/{login}?tab=repositories) with {stars} stars, excluding forks and archives. The four featured projects contain [{loc} source lines](data/source.json), including tests, tools and collaborators’ code. [Counting rules](docs/maintenance.md#measurements)
+
+## Contact
+
+{links}
