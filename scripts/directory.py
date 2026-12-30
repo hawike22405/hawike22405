@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
-from .design import ROOT, THEMES, font
+from .design import ROOT, font
 
 INDEX = tomllib.loads((ROOT / "config/directory.toml").read_text())
 PAIRS = INDEX["pairs"]
@@ -100,8 +100,9 @@ def pairs(theme):
 def contact(theme, title, mark):
     plate = Image.new("RGB", (520, 150), theme["paper"])
     d = ImageDraw.Draw(plate)
-    color = "#FFFFFF" if theme == THEMES["dark"] else "#000000"
-    symbol(plate, mark, (75, 75), 68, theme["accent"] if mark == "envelope" else color)
+    # GitHub provides the Invertocat in the two official monochrome editions.
+    ink = {"envelope": "accent", "github": "invertocat"}.get(mark, "type")
+    symbol(plate, mark, (75, 75), 68, theme[ink])
     face = font(61, 590 if title in PRO else 485)
     if d.textlength(title, font=face) > 362:
         raise ValueError(f"Contact label too long for {title}")

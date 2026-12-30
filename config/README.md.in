@@ -2,7 +2,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero/light.webp">
-  <img width="100%" src="assets/hero/dark.webp" alt="{name} · {mark} · A full-color dot-matrix rendering of my GitHub avatar">
+  <img width="100%" src="assets/hero/light.webp" alt="{name} · {mark} · A full-color dot-matrix rendering of my GitHub avatar">
 </picture>
 </p>
 
@@ -90,7 +90,7 @@ My FastAPI coursework limits each client to five requests per UTC minute. A Redi
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry/dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/telemetry/light.png">
-  <img width="100%" src="assets/telemetry/dark.png" alt="{total} GitHub contributions on {days} active days. The busiest week had {peak} contributions.">
+  <img width="100%" src="assets/telemetry/light.png" alt="{total} GitHub contributions on {days} active days. The busiest week had {peak} contributions.">
 </picture>
 </p>
 

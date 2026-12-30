@@ -1,3 +1,4 @@
+import re
 import unittest
 
 from PIL import Image, ImageColor
@@ -25,7 +26,7 @@ class Themes(unittest.TestCase):
             rule = chart.getpixel((65, chart.height - 49))
             self.assertEqual(paper, ImageColor.getrgb(theme["paper"]))
             self.assertEqual(rule, ImageColor.getrgb(theme["rule"]))
-            for name in ("rule", "type", "accent", "secondary"):
+            for name in ("rule", "type", "accent", "secondary", "invertocat"):
                 with self.subTest(mode=mode, ink=name):
                     low, high = sorted(
                         (luminance(theme["paper"]), luminance(theme[name]))
@@ -54,6 +55,14 @@ class Themes(unittest.TestCase):
                             ),
                             12,
                         )
+
+    def test_light_fallback_without_media_queries(self):
+        html = (ROOT / "README.md").read_text()
+        images = re.findall(r'<img [^>]*src="([^"]+)"', html)
+        self.assertEqual(len(images), html.count("<picture>"))
+        for src in images:
+            self.assertIn("light", src)
+            self.assertTrue((ROOT / src).is_file())
 
     def test_portrait_has_a_separate_text_link(self):
         header = (ROOT / "README.md").read_text().split("## Selected work")[0]

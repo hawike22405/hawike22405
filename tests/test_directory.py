@@ -2,6 +2,8 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
+from PIL import ImageColor
+
 from scripts import directory
 from scripts.design import ROOT, THEMES
 
@@ -71,6 +73,15 @@ class Directory(unittest.TestCase):
                 self.assertRaises(ValueError),
             ):
                 directory.validate_config()
+
+    def test_mark_inks(self):
+        for theme in THEMES.values():
+            for title, item in directory.CONTACTS.items():
+                name = item["mark"]
+                key = {"github": "invertocat", "envelope": "accent"}.get(name, "type")
+                image = directory.contact(theme, title, name)
+                mark = image.crop((36, 38, 115, 112))
+                self.assertIn(ImageColor.getrgb(theme[key]), mark.get_flattened_data())
 
     def test_labels_fit_and_themes_differ(self):
         dark, light = [dict(directory.images(theme)) for theme in THEMES.values()]

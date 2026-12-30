@@ -17,6 +17,7 @@ diffusion = 0.58
 [dark]
 paper = "#09090B"
 type = "#F6F5F1"
+invertocat = "#FFFFFF"
 secondary = "#C1C0C6"
 accent = "#FF4754"
 rule = "#696971"
@@ -24,6 +25,7 @@ rule = "#696971"
 [light]
 paper = "#F5F2EA"
 type = "#191819"
+invertocat = "#000000"
 secondary = "#504843"
 accent = "#B4172E"
 rule = "#857E75"

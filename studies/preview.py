@@ -80,6 +80,7 @@ def render(browser, html, theme):
                i.alt, i.closest('a').getAttribute('href'), i.y, i.height]),
            guide: a.querySelector('a[href="docs/artwork.md"]')?.innerText,
            inventory: a.innerText,
+           distorted: [...a.querySelectorAll('img')].some(i=>Math.abs(i.height-i.width*i.naturalHeight/i.naturalWidth)>1),
            missingAlt: [...a.querySelectorAll('img')].some(i=>!i.alt.trim()),
            clipped: [...a.querySelectorAll('img, p, pre, table')].some(i=>i.getBoundingClientRect().right>a.getBoundingClientRect().right+1),
            background: getComputedStyle(document.body).backgroundColor
@@ -90,6 +91,7 @@ def render(browser, html, theme):
             stats["width"] != width
             or stats["excess"]
             or stats["missingAlt"]
+            or stats["distorted"]
             or stats["clipped"]
             or not stats["guide"]
             or any(
