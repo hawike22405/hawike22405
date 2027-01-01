@@ -1,11 +1,6 @@
 {
-  "active_days": 49,
+  "active_days": 50,
   "daily": [
-    {
-      "count": 0,
-      "date": "2026-07-02",
-      "language": null
-    },
     {
       "count": 0,
       "date": "2026-07-03",
@@ -907,12 +902,17 @@
       "language": "Python"
     },
     {
-      "count": 27,
+      "count": 28,
       "date": "2026-12-30",
       "language": "Python"
+    },
+    {
+      "count": 14,
+      "date": "2026-12-31",
+      "language": "C++"
     }
   ],
-  "end": "2026-12-30",
+  "end": "2026-12-31",
   "pull_requests": {
     "https://github.com/Ryoku-dev/ryofiles/pull/1": "CLOSED",
     "https://github.com/Ryoku-dev/ryoku/pull/1344": "MERGED",
@@ -923,6 +923,7 @@
     "hawike22405/DocKavach": 2,
     "hawike22405/DocKavach_v2": 2,
     "hawike22405/Panaroma-Workspace-Switcher": 2,
+    "hawike22405/Panaroma-Workspace-Switcher-stable": 0,
     "hawike22405/Pong-Game": 1,
     "hawike22405/Redis_Rate_Limiter": 2,
     "hawike22405/SP_Ryoku_Config": 1,
@@ -933,33 +934,33 @@
     "hawike22405/sysops": 2,
     "hawike22405/zen-orbit-wheel": 1
   },
-  "start": "2026-07-02",
+  "start": "2026-07-03",
   "weekly": [
     0,
     0,
     0,
     0,
-    2,
-    2,
-    65,
+    3,
+    7,
+    59,
     79,
     66,
-    86,
-    44,
-    3,
-    1,
+    90,
+    40,
+    4,
     0,
-    22,
-    10,
+    0,
+    32,
+    0,
     2,
     0,
-    82,
-    22,
-    53,
+    83,
+    27,
+    47,
     0,
     0,
     0,
     4,
-    93
+    108
   ]
 }
