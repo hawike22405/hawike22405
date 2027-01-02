@@ -1,11 +1,6 @@
 {
-  "active_days": 50,
+  "active_days": 51,
   "daily": [
-    {
-      "count": 0,
-      "date": "2026-07-03",
-      "language": null
-    },
     {
       "count": 0,
       "date": "2026-07-04",
@@ -910,9 +905,14 @@
       "count": 14,
       "date": "2026-12-31",
       "language": "C++"
+    },
+    {
+      "count": 5,
+      "date": "2027-01-01",
+      "language": "C++"
     }
   ],
-  "end": "2026-12-31",
+  "end": "2027-01-01",
   "pull_requests": {
     "https://github.com/Ryoku-dev/ryofiles/pull/1": "CLOSED",
     "https://github.com/Ryoku-dev/ryoku/pull/1344": "MERGED",
@@ -934,33 +934,33 @@
     "hawike22405/sysops": 2,
     "hawike22405/zen-orbit-wheel": 1
   },
-  "start": "2026-07-03",
+  "start": "2026-07-04",
   "weekly": [
     0,
     0,
     0,
     0,
-    3,
+    4,
     7,
-    59,
-    79,
+    105,
+    32,
     66,
-    90,
-    40,
+    108,
+    22,
     4,
     0,
-    0,
-    32,
+    22,
+    10,
     0,
     2,
     0,
     83,
-    27,
-    47,
+    35,
+    39,
     0,
     0,
     0,
     4,
-    108
+    113
   ]
 }
